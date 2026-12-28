@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape as h
 from lessons import lessons
+from figures import figures_for
 import json
 D=Path('docs')
 OLD='https://aonoa68.github.io/joho-nyumon/'
@@ -34,8 +35,11 @@ def lesson_page(i):
     a,b,c,d=score(i)
     ss=f'基礎技能 {a}点・応用 {b}点'+(f'・検証 {c}点' if c else '') if i!=14 else '総合実技 15点（基礎実技6点・問題解決6点・条件変更3点）'
     dl=''.join(f'<li><a download href="data/{f}">{h(n)} <span class="file-type">{f.split(".")[-1].upper()}</span></a></li>' for n,f in downloads.get(i,[]))
+    visual, worked = figures_for(i)
     body=f'''<div class="breadcrumb"><a href="index.html">授業トップ</a> / 第{i}回</div><div class="lesson-heading"><div class="eyebrow">第{i}回 · {h(item[1])}</div><h1>{h(title)}</h1><p class="question">{h(q)}</p><div class="meta"><span>100分</span><span>{sum(score(i))}点</span></div></div>
+{visual}
 <section class="intro-grid"><div><h2>今日理解すること</h2>{ul(concept)}</div><aside class="compact-card"><h2>事前学習</h2><p>{h(prep)}</p><h3>2026年度教材</h3>{links(refs)}</aside></section>
+{worked}
 <section><h2>授業の流れ</h2><div class="timeline"><div><b>20分</b><span>問い・概念の解説</span></div><div><b>35分</b><span>実験・問題解決</span></div><div><b>25分</b><span>必須操作の実習</span></div><div><b>15分</b><span>検証・議論</span></div><div><b>5分</b><span>振り返り</span></div></div><ol class="steps">{''.join('<li>'+h(x)+'</li>' for x in practice)}</ol></section>
 {widgets.get(i,'')}
 {f'<section><h2>練習用資料</h2><p>教材データは架空です。実際の学生データは含みません。</p><ul class="resource-list">{dl}</ul></section>' if dl else ''}
