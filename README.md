@@ -7,6 +7,6 @@
 
 ## 教材の更新
 
-`lessons.py` および `build.py` を編集し、リポジトリのルートで Python 3 を使用して `python3 build.py` を実行します。静的HTMLを `docs/` に生成します。CSS・JavaScript・演習データも `docs/` 内にあります。
+`lessons.py`・`figures.py`・`build.py` を編集し、リポジトリのルートで Python 3 を使用して `python3 build.py` を実行します。静的HTMLを `docs/` に生成します。CSS・JavaScript・演習データも `docs/` 内にあります。
 
 GitHub Pages は main ブランチの /docs を公開元として使用します。
