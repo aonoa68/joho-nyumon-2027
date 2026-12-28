@@ -1,0 +1,123 @@
+"""Stepwise recovery guides and unmodified Microsoft support images."""
+NEW_SCREENS={'saveas': ('https://support.microsoft.com/ja-jp/excel/media/o15-xl-filetab-saveas1.jpg',
+            'https://support.microsoft.com/ja-jp/excel/save-your-workbook',
+            '[ファイル] タブの [名前を付けて保存] オプション',
+            '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'location': ('https://support.microsoft.com/ja-jp/excel/media/o15-xl-saveas-chooselocationnew.jpg',
+              'https://support.microsoft.com/ja-jp/excel/save-your-workbook',
+              '場所のオプションを選ぶ',
+              '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'filename': ('https://support.microsoft.com/ja-jp/excel/media/o15-xl-saveasdialog-filename.jpg',
+              'https://support.microsoft.com/ja-jp/excel/save-your-workbook',
+              '[名前を付けて保存] ダイアログ ボックス',
+              '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'blank': ('https://support.microsoft.com/ja-jp/excel/media/o15-xl-blankworkbook.jpg',
+           'https://support.microsoft.com/ja-jp/excel/basic-tasks-in-excel',
+           '新しい空白のブック',
+           '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'attach': ('https://support.microsoft.com/ja-jp/outlook/media/outlook-com-new-email-with-an-attachment-001.png',
+            'https://support.microsoft.com/ja-jp/outlook/mail/add-pictures-or-attach-files-to-emails-in-outlook',
+            'Outlook.com（Web版）：添付されたメールの作成画面',
+            '添付ファイル名が本文付近に表示されることを確認。'),
+ 'permissions': ('https://support.microsoft.com/ja-jp/outlook/media/new-outlook-attachment-permissions.jpg',
+                 'https://support.microsoft.com/ja-jp/outlook/mail/add-pictures-or-attach-files-to-emails-in-outlook',
+                 '新しい Outlook 添付ファイルのアクセス許可ウィンドウ',
+                 '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'types': ('https://support.microsoft.com/ja-jp/excel/media/excelpqdatatypes.png',
+           'https://support.microsoft.com/ja-jp/excel/add-or-change-data-types-power-query',
+           '列見出しの左側にあるデータ型アイコンの例',
+           '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'csvsample': ('https://support.microsoft.com/en-us/excel/media/excel-pq-csv.png',
+               'https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query',
+               'CSVの見本（取り込みダイアログではない）',
+               '1行目は見出し、区切り文字で列が分かれています。'),
+ 'axisselect': ('https://support.microsoft.com/ja-jp/office/media/2d0a24e0-0879-4b04-8a2e-6fb5eadc8512.png',
+                'https://support.microsoft.com/ja-jp/office/change-the-scale-of-the-vertical-value-axis-in-a-chart',
+                '縦 (値) 軸が選択されたグラフ要素リスト',
+                '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'axisbounds': ('https://support.microsoft.com/ja-jp/office/media/87d554d0-2227-421e-b22f-b942313d0c61.png',
+                'https://support.microsoft.com/ja-jp/office/change-the-scale-of-the-vertical-value-axis-in-a-chart',
+                '境界、単位、ラベルの設定を含む [軸の書式設定] ウィンドウ',
+                '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'charttype': ('https://support.microsoft.com/ja-jp/excel/media/xl-14-r-charttoolsdesign-type.jpg',
+               'https://support.microsoft.com/ja-jp/excel/change-the-chart-type-of-an-existing-chart',
+               'Excel のリボンのイメージ',
+               '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'comboresult': ('https://support.microsoft.com/ja-jp/excel/media/6795a1dd-151b-4589-af99-a16c20a57f2f.gif',
+                 'https://support.microsoft.com/ja-jp/excel/change-the-chart-type-of-an-existing-chart',
+                 '1 月から 6 月の月間住宅販売高と平均価格の複合グラフ',
+                 '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'wordchart': ('https://support.microsoft.com/ja-jp/excel/media/word-2016-vertical-bar-chart.png',
+               'https://support.microsoft.com/ja-jp/excel/insert-a-chart-from-an-excel-spreadsheet-into-word',
+               'コピー アンド ペーストを使用して Word ドキュメントにグラフを挿入する',
+               '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'pasteoptions': ('https://support.microsoft.com/ja-jp/excel/media/o15-wd-pastechartfromexcel-pasteoptions.png',
+                  'https://support.microsoft.com/ja-jp/excel/insert-a-chart-from-an-excel-spreadsheet-into-word',
+                  'Excel のグラフを Word に貼り付けるための 5 つのオプションのボタン グループ',
+                  '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'layoutbuttons': ('https://support.microsoft.com/ja-jp/excel/media/o15-wd-clickpastedexcelchart-layoutbuttons.png',
+                   'https://support.microsoft.com/ja-jp/excel/insert-a-chart-from-an-excel-spreadsheet-into-word',
+                   'Word 文書に貼り付けた Excel のグラフと 4 つのレイアウト ボタンの画像',
+                   '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'quickaccess': ('https://support.microsoft.com/en-us/windows/media/quick-access-option-in-file-explorer.png',
+                 'https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows',
+                 'Shows File Explorer, with the right-click menu open for a file. Pin to Quick access is highlighted in the menu.',
+                 '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'taskbar': ('https://support.microsoft.com/en-us/windows/media/find-your-files-taskbar-520-png.png',
+             'https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows',
+             'Shows File Explorer icon in the taskbar',
+             '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
+ 'pivotresult': ('https://support.microsoft.com/ja-jp/excel/media/pivot-table-003.png',
+                 'https://support.microsoft.com/ja-jp/excel/get-started/create-a-pivottable-to-analyze-worksheet-data',
+                 'ピボットテーブル',
+                 '公式資料の画面例。課題とは異なるデータ・版の場合があります。')}
+ROUTES={
+1:[
+("ダウンロードしたCSVを探す","Windowsキー＋E→ダウンロード。ファイル名拡張子を表示し、指定のCSVを情報入門01へコピーする。","元のCSVとコピーが両方ある。拡張子が .csv。",["folders","extension"]),
+("Excelで開く","Windowsキー→Excel→空白のブック→ファイル→開く→参照。フォルダーを指定し、CSVが表示されない時はファイルの種類をすべてのファイルにする。1列なら第8回の取り込み方法へ。","見出しが別々のセルに分かれ、A1をクリックできる。",["blank"]),
+("保存形式を選ぶ","ファイル→名前を付けて保存（またはF12）→参照→情報入門01→01_比較→Excelブック（.xlsx）→保存。","保存先、ファイル名、ファイルの種類の3箇所を確認。",["saveas","location","filename"]),
+("開き直して完成確認","Excelを閉じ、エクスプローラーで作成した .xlsx をダブルクリック。","記入した比較表が残っている。CSVではなく .xlsx を提出する。",[])
+],
+2:[
+("新規メール・宛先","Outlookの新規メールを押す。Cc/Bccが見えなければ宛先欄右側、またはオプションから表示。今回は実際の送信をしないので宛先は空欄。","件名、本文、宛名・署名を下書きに記入。",[]),
+("添付する","クリップまたは挿入→ファイルの添付→このコンピューターを参照→練習ファイル。OneDriveのリンクが提案された場合はコピーとして添付を選択。","添付ファイル名と拡張子が正しい。Web版の例とデスクトップ版のボタン名は異なる。",["attach","permissions"]),
+("下書き・記録","新しいOutlook/Webは下書きへ移動して確認。従来版OutlookはCtrl＋Sまたは閉じる時に保存→下書きフォルダー。送信しない。","下書きから開き直すと本文と添付が残る。Wordに指示の記録のみを書く。",[])
+],
+3:[
+("フォルダーを作成","Windowsキー＋E。ドキュメントでCtrl＋Shift＋N→情報入門03。中に「階層」と「名前検索」、階層の中に「資料」と「データ」。","情報入門03 → 階層 → 資料／データ、および情報入門03 → 名前検索。",["taskbar","folders"]),
+("コピー・命名","配布ファイルをダウンロードから一つずつコピーし、指示された2方式の場所へ貼り付ける。F2で名前変更する際に拡張子を変更しない。","配布一覧と照合。元のファイル6点も残る。",["context","extension"]),
+("同じ条件で探す","Windowsの時計アプリを開き、ストップウォッチを0にする。各方式の親フォルダーから開始。名前検索はエクスプローラー右上の検索欄へ名前を入力し、結果が出て目的ファイルを開いたら停止。","各方式3回、秒数と対象・順序・誤りを記録する。時間を作り出さない。",[])
+],
+7:[
+("公開用コピーを作る","元原稿を別名保存してから操作する。挿入した写真、出典、用途、加工の有無を確認。","元の原稿は残っている。公開用ファイルはまだ公開していない。",["picture"]),
+("隠れた情報を調べる","Windows版Word：ファイル→情報→問題のチェック→ドキュメント検査。検査する項目を選択し検査。結果の不要なプロパティ・コメントを確認し、削除する場合はコピーだけで行う。再検査→保存。","未確認の項目を監査表で保留。Word Web版等で検査が無ければ未確認と記録する。",[]),
+("公開範囲を確認する","ローカルなら保存場所を確認。既存のOneDriveファイルなら共有→アクセスの管理（表示される場合）で既存のアクセス権を読むだけ。共有リンクを作成・変更しない。","誰が閲覧できるか確認できた場合と、仮定・保留を区別。Wordの末尾に5項目の監査表。",[])
+],
+8:[
+("3日分の転記と保存","元の5列CSVまたは教材の表を見て日付・日平均気温・降水量原表表示を入力。1日ずつ照合する。","誤りは修正してから追加。違う3日分になったらCSV保存。ブラウザを閉じる前に保存する。",["csvsample"]),
+("元の5列をExcelへ","データ→テキストまたはCSVから→sapporo-weather.csv→UTF-8・コンマを選択。型の検出をしない設定があれば選ぶ。データの変換を押す。","プレビューは5列。3日分CSVではなく31日分CSVを開いている。",[]),
+("原表表記を守る","Power Queryの適用したステップに自動の「変更された型」があれば削除し、Aを日付、B～Dを10進数、Eをテキストに設定する。列見出しの左側の型アイコンを使う。ホーム→閉じて読み込む。","Eの0.0と--が元のまま。B～Dは数値。A〜E、見出し込み32行。",["types"]),
+("辞書と保存","シート名を原データにし、＋からデータ辞書を追加する。第1回と同様にExcelブックで保存。CSVも別々に保持する。","xlsxを開き直すと2シートあり、フォームCSVは3行＋見出し。共用端末ではフォームの全消去も実施。",["filename"])
+],
+11:[
+("縦棒グラフを作る","比較用シートでA1:B3を選択→挿入→縦棒→集合縦棒。軸をクリックし、右クリック→軸の書式設定。","値の縦軸が選択され、右側に境界値が表示される。",["axisselect","axisbounds"]),
+("上下限を固定する","1枚目は最小0・最大100000。グラフをコピーして2枚目は最小45000・最大100000にする。入力後Enter。","上限は同一。下限の値が違い、タイトル・単位・切断の注記がある。",["axisbounds"]),
+("複合グラフ用データ","札幌の元データのF列へ指定式を入れる。A（日時）、B（日平均気温）、F（描画用降水量）をそれぞれH、I、Jへ値貼り付け。H1:J32を選択。","見出しと31日の3列。Eの原表記号は変更していない。",[]),
+("第2軸・単位","挿入→組み合わせ→ユーザー設定、またはグラフデザイン→グラフの種類の変更→組み合わせ。気温は折れ線、降水量は集合縦棒・第2軸。右の軸は下限0。","左℃、右mm、凡例と31日の期間を確認。",["charttype","comboanim","comboresult"])
+],
+12:[
+("データ範囲","A1:D25を選択し、挿入→ピボットテーブル→新しいワークシート→OK。","4つのフィールド名と空の集計枠が表示される。",["pivotstart"]),
+("フィールドを配置","department→行、gender→列、outcome→列のgenderの下、count→値へドラッグ。","行は6部門、列は性別×合否。",["pivotfields","pivotresult"]),
+("値は合計","値のcount横の▼→値フィールドの設定→合計→OK。別の空セルで元のD2:D25をSUMしてピボット総計と照合する。","値フィールドに合計が表示され、人数の総計が一致。個数24とは異なる。",["pivotvalue"]),
+("列順を確認して転記","計算表は男性合格・男性不合格・女性合格・女性不合格の順と指定。ピボットでは女性が先の場合があるので位置でなく見出しで確認。F/Gの計算、全体の人数、共通構成比を本文どおり計算。","各部門の4人数合計、全体総計、分母を確認。スライダーでは両性の構成比を同じ値にして照合。",[])
+],
+14:[
+("Excelで条件変更","原データと分析を別シートにする。A2・A3へ条件、B2・B3へ式。A1:B3を選び棒グラフを作る。","式を選ぶと数式バーに条件セルが表示される。条件変更前後の結果を保存する。",["formula","result"]),
+("Wordへグラフを移す","Excelでグラフの枠をクリックしCtrl＋C。Wordでカーソルを置きホーム→貼り付けの▼→図（静的）またはブックを埋め込む。外部ファイルへのリンクだけにしない。","グラフがWord内に表示され、出典、期間、単位、条件が読める。",["pasteoptions","wordchart","layoutbuttons"]),
+("更新と提出前確認","Excelで条件を変更したらグラフを再確認。Wordへ静的に貼った場合は古い図を削除して貼り直す。Word・Excelを保存し、閉じてどちらも再度開く。","最新の図と数値が一致し、.docx、.xlsx の両方が開く。",["filename"])
+]}
+OFFICIAL={
+2:[("Outlookの添付（各版）","https://support.microsoft.com/ja-jp/outlook/mail/add-pictures-or-attach-files-to-emails-in-outlook"),("下書きの保存","https://support.microsoft.com/ja-jp/outlook/mail/save-an-outlook-message-as-a-eml-file-a-pdf-file-or-as-a-draft")],
+7:[("ドキュメント検査（Wordタブ）","https://support.microsoft.com/ja-jp/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks")],
+8:[("CSVの取り込み","https://support.microsoft.com/ja-jp/excel/get-started/import-or-export-text-txt-or-csv-files"),("Power Queryのデータ型","https://support.microsoft.com/ja-jp/excel/add-or-change-data-types-power-query")]
+}

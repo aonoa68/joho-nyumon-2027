@@ -19,6 +19,8 @@ SCREEN={
 'pivotvalue':('https://support.microsoft.com/ja-jp/excel/media/excel-pivottable-valuefieldsettings2.png','https://support.microsoft.com/ja-jp/excel/get-started/create-a-pivottable-to-analyze-worksheet-data','Excel：値フィールドの設定ダイアログ','人数を集計するなら合計を選択する。個数は行数を数える。'),
 'combo':('https://support.microsoft.com/ja-jp/office/media/e71e0726-1cd3-401a-983a-8be362598600.jpg','https://support.microsoft.com/ja-jp/office/excelexp/add-or-remove-a-secondary-axis-in-a-chart-in-excel','Excel：第2軸つき複合グラフの実画面','左と右の軸は別の単位。凡例を見て系列を対応させる。'),
 'comboanim':('https://support.microsoft.com/ja-jp/office/media/0c1a14c8-2dd2-4572-9367-5ebfd905970a.gif','https://support.microsoft.com/ja-jp/office/excelexp/add-or-remove-a-secondary-axis-in-a-chart-in-excel','Excel：複合グラフの第2軸の操作例','線と棒を見分け、値のスケールを確認する。')}
+from operation_routes import NEW_SCREENS, ROUTES, OFFICIAL
+SCREEN.update(NEW_SCREENS)
 SC={
 1:['folders','extension','word','formula'],2:['word','folders'],3:['folders','context','extension'],
 4:['word','table'],5:['picture','wrap','table'],6:['word','table'],7:['picture','word'],
@@ -33,11 +35,11 @@ EXTRA={
 3:[('フォルダー構造を先に作る','ドキュメント→情報入門03→階層と名前検索を作成。階層内に資料・データ。Ctrl＋クリックで複数を選べるが、不慣れなら1ファイルずつ実施する。ダウンロードからコピーし、階層と名前検索へ配置。元ファイルは消さない。ファイル名の末尾を表示し、誤って拡張子を変更しない。'),
 ('検索と計時','階層フォルダーを開いた状態で時計のストップウォッチを開始、目的ファイルの場所を見つけて開いたら停止。名前検索は名前検索フォルダーを開き、右上の検索欄にファイル名を入れる。検索結果の名前・内容を確認して停止。各方式3回。順序、誤り、検索が終わるまで待ったかを書く。時間は各自が測る。OneDrive同期表示と共有権限は別。公開URLはローカルパスと異なる。')],
 4:[('訳語を比較する','英語が苦手なら公式仮訳を手掛かりに語を分割。dignity＝尊厳、rights＝権利、free＝自由（文脈で変化）。自分の訳を先に書く。太字は語句をドラッグして選択→ホーム→B。見出しは行にカーソルを置いてホーム→スタイル→見出し1。印刷プレビューで1ページ、収まらなければ段落間隔と不要改行を直す。')],
-5:[('写真ファイルを保存する','画像リンクの原画像を開く。右クリック→名前を付けて画像を保存。形式はJPG等のまま。表示のみの場合は出典ページのDownloadを探す。通信で取得できなければ出典・観察表を先に作り、画像取得の失敗を記録して教員に相談。Wordの挿入→画像→このデバイス→ファイル選択。四隅をドラッグする。'),
+5:[('写真ファイルを保存する','各図の下の「教材内の画像（JPG）を保存」を押してダウンロードする。NASAの原ページが開けないときも利用できる。形式はJPGのまま。Wordの挿入→画像→このデバイス→ファイル選択。四隅をドラッグする。'),
 ('観察から記録へ','各画像の下にキャプションと出典。挿入→表で列を「項目・写真・合成画像・判断根拠」の4列、行は見出し＋観察・撮影・作成方法・不明の5行。足りなければ最後のセルでTab。')],
 6:[('差・倍率・反証','電卓はWindowsキー→電卓。差は比較対象−基準、倍率は比較対象÷基準。仮説は「もしXならY、Zならこの説明を見直す」と書く。2ページ目の直前でCtrl＋Enter、挿入→ページ番号→下部を選択。横断面統計だけで因果を証明しない。')],
 7:[('公開前に別名で保存','下書きの保存先を自分のみアクセスできるフォルダーと仮定。公開はしない。Windows版Wordのファイル→情報→問題のチェック→ドキュメント検査でコメント、文書プロパティ等。Mac/Webで項目がなければファイルのプロパティ・共有設定の確認に切り替え、未確認を監査表で保留とする。監査表は同じWord文書の末尾に置く。')],
-8:[('データを取り込む','フォームはこのページの配布CSVを使う（気象庁の原ページは出典確認用）。追加するたびに日付が初期値へ戻るので毎回日付を設定し直す。同じ日を登録したら削除して1日1行にする。Excelのデータ→テキスト/CSVから→ファイル選択→文字コードUTF-8、区切り記号コンマ→読み込み。型を勝手に変換された場合はテキスト指定または変換画面の列型を変更。B〜Dを数値、Eは原表の文字列と記号を保持する。')],
+8:[('データを取り込む','フォームはこのページの配布CSVを使う（気象庁の原ページは出典確認用）。1日分を追加・照合し、フォームが空欄に戻ったら別の日を入力。不一致・範囲外・重複は追加されないので元表で確認して再入力。3日分が揃うとCSV保存が可能。ブラウザ内に記録が残るため、共用PCでは保存後に全消去。Excelのデータ→テキスト/CSVから→ファイル選択→文字コードUTF-8、区切り記号コンマ→読み込み。型を勝手に変換された場合はテキスト指定または変換画面の列型を変更。B〜Dを数値、Eは原表の文字列と記号を保持する。')],
 9:[('分類優先ルール','技能ごとに判定する。①応募条件に明示：必須／歓迎。②職務・応募様式だけに登場、包括的なOfficeのみ、または確認範囲が別資料に依存していて要件全体がわからない：不明。③確認範囲が足りていて明示がない：記載なし。②を③より優先する。AI分類列はAIが行う判定ではなく生成AI技能の要件を指す。'),
 ('根拠を分ける','根拠欄は「Excelの根拠」「生成AIの根拠」に分けるか、同じセル内で明示。4分類を縦に書き、横に2技能の件数。各列合計が求人件数になることを確認。')],
 10:[('セル入力とコピー','F1に見出し、F2を1回クリックして半角で式を入力する。Enterで結果を確定。セル右下の小さな四角（フィルハンドル）を最終行までドラッグする。式の確認はセルを選び数式バーを見る。監査記録は右下の＋から別シートに作り、項目・観察・判断・根拠を列にする。')],
@@ -55,6 +57,14 @@ def screens(keys):
         img,url,title,look=SCREEN[k]
         figures.append(f'<figure class="screen-card"><a href="{h(url)}" target="_blank" rel="noopener"><img src="{h(img)}" alt="{h(title)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><strong>{h(title)}</strong><p>{h(look)}</p><a href="{h(url)}" target="_blank" rel="noopener">Microsoft公式の操作説明・画面（外部）</a></figcaption></figure>')
     return '<div class="screen-grid">'+''.join(figures)+'</div>'
+def operation_route(i):
+    if i not in ROUTES:
+        return screens(SC[i])
+    rows=[]
+    for title,action,check,keys in ROUTES[i]:
+        rows.append(f'<li><h4>{h(title)}</h4><p>{h(action)}</p><p class="route-check"><strong>ここまでの確認：</strong>{h(check)}</p>'+ (screens(keys) if keys else '')+'</li>')
+    links=''.join(f'<li><a href="{h(url)}" target="_blank" rel="noopener">{h(label)}（Microsoft公式）</a></li>' for label,url in OFFICIAL.get(i,[]))
+    return '<section class="route-guide" id="operation-route"><h3>操作の道順と確認</h3><ol class="route-list">'+''.join(rows)+'</ol>'+('<ul class="resource-list">'+links+'</ul>' if links else '')+'</section>'
 def beginner(i):
     steps=''.join(f'<li><strong>{h(a)}</strong><p>{h(b)}</p></li>' for a,b in EXTRA[i])
     note='<p class="muted">画面はMicrosoft公式サポートに掲載された実際の操作画像を、改変せず参照表示しています。撮影した学内端末ではありません。版・言語・リボン設定で異なる場合は説明文と公式ページを確認してください。© Microsoft。画像が表示されない場合は画像下の出典リンクを開いてください。</p>'
@@ -64,7 +74,7 @@ def beginner(i):
     if i==6: extra='<p><a href="https://support.microsoft.com/ja-jp/word/training/insert-page-numbers">ページ番号の公式手順</a>（Windowsタブ）</p>'
     if i==8: extra='<p><a href="https://support.microsoft.com/ja-jp/excel/get-started/import-or-export-text-txt-or-csv-files">CSVからの取り込みの公式手順</a></p>'
     if i==11: extra='<p><a href="https://support.microsoft.com/ja-jp/office/change-the-scale-of-the-vertical-value-axis-in-a-chart">縦軸の設定</a> / <a href="https://support.microsoft.com/ja-jp/excel/get-started/create-a-chart-from-start-to-finish">グラフ作成の公式手順</a>（Windowsタブ）</p>'
-    return '<section id="beginner"><h2>画面で確認する基本操作</h2><ol class="tutorial-steps">'+steps+'</ol>'+note+screens(SC[i])+extra+'</section>'
+    return '<section id="beginner"><h2>画面で確認する基本操作</h2><ol class="tutorial-steps">'+steps+'</ol>'+note+operation_route(i)+extra+'</section>'
 def table(rows):
     return '<div class="table-wrap"><table><thead><tr>'+''.join('<th scope="col">'+h(str(c))+'</th>' for c in rows[0])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+h(str(c))+'</td>' for c in r)+'</tr>' for r in rows[1:])+'</tbody></table></div>'
 def completed(i):

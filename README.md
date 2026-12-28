@@ -20,3 +20,6 @@ GitHub Pages は main ブランチの /docs を公開元として使用します
 ## 初学者操作画面・別データ完成見本版
 全14回に、操作の順序・確認方法、Microsoft公式サポートの実画面（出典付き外部参照）、別の実資料で作成した完成見本を追加。Word 6点・Excel 9点・補助データを `docs/examples/` に掲載。Officeの版・表示言語により画面が異なる。見本は課題の解答ではない。
 再生成用：`make_examples.py`（Python/docx）、`make_example_workbooks.mjs`（artifact-tool）、`fix_example_combo.py`（複合グラフ）、`practice_examples.py`、`example_inputs/`。HTMLは `python3 build.py` で更新。
+
+### 2027年度版：再検証後の修正
+第5回の比較表を4列5行に統一し、NASAの教材内画像・原出典を追加。第8回の転記フォームは日付・形式・重複・原表との一致を検査し、異なる3日を保存する。第1・2・3・7・8・11・12・14回はMicrosoft公式画面への参照と段階別の確認を追加（学内端末の撮影ではない）。公開版のUIをテストし、実際のWindows/Office、学内認証・Moodle提出、学生本人の操作時間と独力完遂は別途確認が必要。学生対象の試行は第1・3・8・11・12・14回を中心に、完遂率・時間・誤操作・参照回数・停止箇所を記録する。2026年度版は別リポジトリのまま変更しない。
