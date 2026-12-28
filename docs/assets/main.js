@@ -70,3 +70,20 @@ document.querySelectorAll("[data-check]").forEach(el=>{
     try {localStorage.setItem("joho2027-checks",JSON.stringify(checks));}catch{}
   });
 });
+
+// Deep links to an example or reference inside a disclosure should reveal it.
+function revealReference() {
+  if (!location.hash) return;
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  let parent = target.parentElement, changed = false;
+  while (parent) {
+    if (parent.tagName === 'DETAILS' && !parent.open) { parent.open = true; changed = true; }
+    parent = parent.parentElement;
+  }
+  if (changed) target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange', revealReference);
+revealReference();

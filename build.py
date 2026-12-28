@@ -1,8 +1,10 @@
 from pathlib import Path
 from html import escape as h
+import json
 from lessons import lessons
 from real_materials import figures_for, apply_lessons, downloads, sources_html, write_data, SOURCES
-from practice_examples import beginner, completed
+from practice_examples import beginner, completed, screens, SC
+from visual_lessons import keypoints, route, concept as concept_figure, fold, previews
 from tutorials import tutorial_for, revise_lessons, write_tutorial_files, EXTRA_DOWNLOADS, JOBS, JOB_DATE
 lessons=revise_lessons(apply_lessons(lessons))
 for i, extra in EXTRA_DOWNLOADS.items():
@@ -26,7 +28,7 @@ def nav(current):
             out+=f'<a class="nav-week {"active" if current==i else ""}" href="{filename(i)}"><span>{i:02}</span>{h(lessons[i-1][0])}</a>'
     return out+f'<a class="archive" href="{OLD}">2026年度版（アーカイブ）</a>'
 def shell(title,current,body):
-    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="北星学園大学 情報入門 2027年度 授業資料・演習・課題"><title>{h(title)}｜情報入門 2027</title><link rel="stylesheet" href="assets/style.css?v=2027-audit-5"><script defer src="assets/main.js?v=2027-audit-5"></script></head><body><a class="skip" href="#main">本文へ移動</a><header class="topbar"><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ メニュー</button><a class="brand" href="index.html"><span class="mark">情</span><span>情報入門 <small>2027年度</small></span></a><a class="old-link" href="{OLD}">2026年度版</a></header><div class="layout"><aside id="sidebar" class="sidebar" aria-label="授業ナビゲーション"><div class="sidebar-inner"><label for="search">授業を検索</label><input id="search" placeholder="例：AI・Excel・倫理" type="search"><div id="nav-items">{nav(current)}</div><p class="muted tiny">北星学園大学<br>担当：小野原 彩香</p></div></aside><main id="main">{body}<footer>北星学園大学 情報入門 · 2027年度案<br><span>2026年度教材を基に再設計。正式な授業日程・提出期限・指定教材はMoodleで確認してください。</span></footer></main></div></body></html>'''
+    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="北星学園大学 情報入門 2027年度 授業資料・演習・課題"><title>{h(title)}｜情報入門 2027</title><link rel="stylesheet" href="assets/style.css?v=2027-visual-1"><script defer src="assets/main.js?v=2027-visual-1"></script></head><body><a class="skip" href="#main">本文へ移動</a><header class="topbar"><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ メニュー</button><a class="brand" href="index.html"><span class="mark">情</span><span>情報入門 <small>2027年度</small></span></a><a class="old-link" href="{OLD}">2026年度版</a></header><div class="layout"><aside id="sidebar" class="sidebar" aria-label="授業ナビゲーション"><div class="sidebar-inner"><label for="search">授業を検索</label><input id="search" placeholder="例：AI・Excel・倫理" type="search"><div id="nav-items">{nav(current)}</div><p class="muted tiny">北星学園大学<br>担当：小野原 彩香</p></div></aside><main id="main">{body}<footer>北星学園大学 情報入門 · 2027年度案<br><span>2026年度教材を基に再設計。正式な授業日程・提出期限・指定教材はMoodleで確認してください。</span></footer></main></div></body></html>'''
 def ul(items):return '<ul>'+''.join(f'<li>{h(x)}</li>' for x in items)+'</ul>'
 def links(refs):return '<ul class="resource-list">'+''.join(f'<li><a href="{OLD+url}">{h(name)}</a></li>' for name,url in refs)+'</ul>'
 # University-facing setup guidance: 2026 Information Systems Division reference, latest via n-star.
@@ -53,9 +55,9 @@ AI_SERVICES='<a href="https://m365.cloud.microsoft/chat/">Microsoft 365 Copilot 
 AI_GUIDE='''<section id="ai-start"><h2>授業で使う生成AI：3つのサービスの違い</h2>
 <p>この授業では Microsoft 365 Copilot Chat、ChatGPT、Claude のいずれを使っても構いません。初めて使う人は、北星学園大学のMicrosoft 365契約で利用できるCopilot Chatから始めましょう。ChatGPTとClaudeは任意の比較対象です。個人で有料プランを契約する必要はありません。</p>
 <div class="table-wrap"><table><thead><tr><th>サービス（提供元）</th><th>アカウント・費用</th><th>授業での利用例・特徴</th><th>注意点</th></tr></thead><tbody>
-<tr><td><a href="https://m365.cloud.microsoft/chat/">Microsoft 365 Copilot Chat</a>（Microsoft）</td><td>大学アカウント。2026年度の大学契約では利用可能。学生個人の追加契約は不要。</td><td>文章要約、質問、検索、Officeの操作相談。大学のMicrosoft 365と同じアカウントで利用できる。</td><td>大学アカウントでの利用にはEnterprise Data Protectionが適用される。Word・Excel内の追加機能がすべて使えるという意味ではない。</td></tr>
-<tr><td><a href="https://chatgpt.com/">ChatGPT</a>（OpenAI）</td><td>個人向け無料プランあり。必要に応じて個人アカウントを作成。大学契約とは別。</td><td>質問、文章の改善、翻訳、公開データの分析、画像の読み取りなど。Excelの計算方法の相談にも使える。</td><td>無料プランでは回数やファイル利用等に上限がある。データ利用設定・規約を確認する。</td></tr>
-<tr><td><a href="https://claude.ai/">Claude</a>（Anthropic）</td><td>個人向け無料プランあり。必要に応じて個人アカウントを作成。大学契約とは別。</td><td>文章や公開資料の読解・比較、長文の構成、文章分類、コードやデータの検討など。</td><td>無料プランでは利用量に上限がある。データ利用設定・規約を確認する。</td></tr></tbody></table></div>
+<tr><td><a href="https://m365.cloud.microsoft/chat/">Microsoft 365 Copilot Chat</a>（Microsoft）</td><td>大学アカウント。2026年度の大学契約では利用可能。学生個人の追加契約は不要。</td><td>文章要約・質問・検索・Officeの操作相談。</td><td>大学アカウントは組織向けデータ保護（Enterprise Data Protection）。Office連携は契約による。</td></tr>
+<tr><td><a href="https://chatgpt.com/">ChatGPT</a>（OpenAI）</td><td>個人向け無料プラン（大学契約とは別）。</td><td>質問・文章改善・翻訳・画像・データ分析。</td><td>無料プランの利用上限・データ利用設定に注意。</td></tr>
+<tr><td><a href="https://claude.ai/">Claude</a>（Anthropic）</td><td>個人向け無料プラン（大学契約とは別）。</td><td>長文読解・文章分類・構成・コード・データの検討。</td><td>無料プランの利用上限・データ利用設定に注意。</td></tr></tbody></table></div>
 <p>3つとも文章の生成・要約・翻訳・質問への回答などができます。表は授業で試せる例であり、特定のAIにしかできない機能や性能の順位を示すものではありません。同じサービスでもモデル、プラン、設定、時期により利用できる機能や回答が変わります（2026年12月確認）。</p>
 <h3>Copilot Chatを大学アカウントで使う</h3>
 <ol class="tutorial-steps"><li>Edge、Chrome、Safariなどのブラウザで <a href="https://m365.cloud.microsoft/chat/">https://m365.cloud.microsoft/chat/</a> を開きます。Officeのインストールは不要です。</li><li>大学のメールアドレス（学籍番号@hokusei.ac.jp）でサインインします。個人用Microsoftアカウントが表示されたら大学アカウントに切り替えます。パスワードと認証コードは正規の認証画面にだけ入力します。</li><li>プロフィールで大学アカウントであることを確認します。2026年度の案内では「Copilot Chat (Basic)」が目安でした。2027年度の表示・利用条件は大学の最新案内を優先します。</li><li>メッセージ入力欄に日本語で質問を書き、送信します。WordやExcel内のCopilotボタンや有料の追加ライセンスは必要ありません。</li></ol>
@@ -100,19 +102,20 @@ def lesson_page(i):
     visual, worked = figures_for(i)
     tutorial, final_check = tutorial_for(i)
     body=f'''<div class="breadcrumb"><a href="index.html">授業トップ</a> / 第{i}回</div><div class="lesson-heading"><div class="eyebrow">第{i}回 · {h(item[1])}</div><h1>{h(title)}</h1><p class="question">{h(q)}</p><div class="meta"><span>100分</span><span>{sum(score(i))}点</span></div></div>
-<nav class="lesson-jumps" aria-label="この回の目次"><a href="#materials">説明・実資料</a><a href="#beginner">基本操作の実画面</a><a href="#tutorial">操作チュートリアル</a><a href="#finished-example">完成見本</a><a href="#downloads">配布ファイル</a><a href="#assignment">課題</a><a href="#submission-check">提出前チェック</a></nav>
-<div id="materials">{visual}</div>
-<section class="intro-grid"><div><h2>今日理解すること</h2>{ul(concept)}</div><aside class="compact-card"><h2>事前学習</h2><p>{h(prep)}</p><h3>2026年度教材（補足・復習用）</h3>{links(refs)}</aside></section>
-{(OFFICE_INTRO+chr(10)) if i==1 else ""}{worked}
-{sources_html(i)}
-<section><h2>授業の流れ</h2><div class="timeline"><div><b>20分</b><span>問い・概念の解説</span></div><div><b>35分</b><span>実験・問題解決</span></div><div><b>25分</b><span>必須操作の実習</span></div><div><b>15分</b><span>検証・議論</span></div><div><b>5分</b><span>振り返り</span></div></div><ol class="steps">{''.join('<li>'+h(x)+'</li>' for x in practice)}</ol></section>
+<nav class="lesson-jumps" aria-label="この回の目次"><a href="#materials">学ぶ</a><a href="#assignment">課題</a><a href="#downloads">資料</a><a href="#beginner">操作画面</a><a href="#tutorial">詳しい手順</a><a href="#finished-example">完成見本</a><a href="#submission-check">提出前確認</a></nav>
+<section class="lesson-key"><h2>今日の要点</h2>{keypoints(i)}</section>
+<div id="materials" class="evidence-grid">{visual}{worked}</div>
+{(OFFICE_INTRO+chr(10)) if i==1 else ""}
+<div class="concept-visual">{concept_figure(i)}</div>
+{fold("一次資料・データの出典",sources_html(i))}
+<section class="task-route"><h2>課題の進め方</h2>{route(i)}</section>
+<section id="assignment" class="assignment"><div class="section-head"><h2>課題</h2><span class="points">{sum(score(i))}点</span></div><p class="lead">{h(task)}</p><h3>提出物</h3><p>{h(submit)}</p><h3>確認・評価</h3><p>{h(check)}</p><p><strong>配点：</strong>{ss}</p><p>{("比較表の提出先・期限：Moodleの指示を確認。受講確認メールは本文に記載した担当教員へ送信。返信を待たずに比較表を提出する。" if i==1 else "提出先・期限：Moodleの指示を確認。")}AIを使った場合はサービス名・確認根拠・自分の判断を記録。実技は教員の指示に従います。<a href="guide.html#submit-guide">保存・提出の共通手順</a>も確認してください。</p></section>
+{f'<section id="downloads"><h2>配布資料</h2><ul class="resource-list">{dl}</ul></section>' if dl else ''}
 {widgets.get(i,'')}
-{f'<section id="downloads"><h2>練習用資料・ひな形</h2><p>公開資料の転記・抜粋と、入力欄だけを用意したひな形です。定義・期間・原資料の記号を出典欄で確認してください。学生の個人情報は含みません。</p><ul class="resource-list">{dl}</ul></section>' if dl else ''}
-{beginner(i)}
-{ai_help(i)}
-{tutorial}
-{completed(i)}
-<section id="assignment" class="assignment"><div class="section-head"><h2>課題</h2><span class="points">{sum(score(i))}点</span></div><p class="lead">{h(task)}</p><h3>提出物</h3><p>{h(submit)}</p><h3>確認・評価</h3><p>{h(check)}</p><p><strong>配点：</strong>{ss}</p><p>{("比較表の提出先・期限：Moodleの指示を確認。受講確認メールは本文に記載した担当教員へ送信。返信を待たずに比較表を提出する。" if i==1 else "提出先・期限：Moodleの指示を確認。")}AI利用を明記し、根拠・確認方法・変更箇所を必要に応じて記録してください。基本技能確認では担当教員の指示に従います。<a href="guide.html#submit-guide">保存・提出の共通手順</a>も確認してください。</p></section>
+<section id="beginner" class="visual-operations"><h2>操作画面を見る</h2><p class="muted">Microsoft公式の実画面。版・言語で表示が異なります。</p>{screens({1:["folders","formula"],2:["attach","word"],8:["types","csvsample"],11:["axisbounds","combo"],12:["pivotfields","pivotvalue"],14:["formula","combo"]}.get(i,SC[i][:2]))}{fold("その他の操作画面・操作ごとの確認",beginner(i).replace('id="beginner"','id="beginner-detail"'))}</section>
+<section id="tutorial" class="visual-operations"><h2>操作手順</h2><p>順に作業する場合は詳しい手順に、入力例・数式・AIなしの比較例があります。</p>{fold("課題を解く詳しい手順・入力例",tutorial.replace('id="tutorial"','id="tutorial-detail"'))}{fold("生成AIを使う場合",ai_help(i))}</section>
+<section id="finished-example" class="visual-example"><h2>完成見本</h2><p>課題とは別のデータです。形式を確認して、自分の課題を作りましょう。</p>{previews(i)}<ul class="resource-list">{''.join(f'<li><a download href="examples/{h(f)}">{h(label)}（{h(f.split(".")[-1].upper())}）</a></li>' for label,f in json.loads(Path("example_content.json").read_text())[str(i)]["files"] if f.endswith((".xlsx",".docx")))}</ul>{fold("見本の説明・別データ・出典",completed(i).replace('id="finished-example"','id="finished-example-detail"'))}</section>
+{fold("授業内の実習・事前学習・2026年度の補足教材",'<h3>授業で行う操作</h3><ol class="steps">'+''.join('<li>'+h(x)+'</li>' for x in practice)+'</ol><h3>事前学習</h3><p>'+h(prep)+'</p>'+links(refs)+'<h3>概念の補足</h3>'+ul(concept))}
 {final_check}
 <section><h2>振り返り</h2><p>今日扱った問いについて、最初の考えと、実習後に変わった点を一つずつメモしましょう。</p><label class="done"><input type="checkbox" data-week="{i}"> この回の復習を完了（このブラウザにのみ保存）</label></section>
 <div class="pager">{f'<a href="{filename(i-1)}">前の授業</a>' if i>1 else '<a href="index.html">授業トップ</a>'}{f'<a href="{filename(i+1)}">次の授業</a>' if i<14 else '<a href="assignments.html">課題一覧</a>'}</div>'''
@@ -125,9 +128,30 @@ for roman,title,a,b in parts:
         title,q,*_=lessons[i-1]
         groups+=f'<a class="course-card" href="{filename(i)}"><div class="course-top"><span>第{i}回</span><span data-indicator="{i}" class="completion"></span></div><h3>{h(title)}</h3><p>{h(q)}</p></a>'
     groups+='</div></section>'
-home=f'''<div class="hero"><div class="eyebrow">北星学園大学 · 2027年度</div><h1>AI時代の<br>情報・人間・社会</h1><p>情報技術によって世界はどう変わるのか。<br>Word・Excel・生成AIを使い、その問いを自分で確かめる。</p><div class="hero-actions"><a class="primary" href="week01.html">第1回の授業へ</a><a class="secondary" href="guide.html">授業の進め方・評価</a><a class="secondary" href="guide.html#office-setup">Office・大学アカウントの準備</a><a class="secondary" href="guide.html#ai-start">生成AIの選び方・使い方</a></div></div><div class="course-summary"><div><strong>14</strong><span>授業回</span></div><div><strong>100</strong><span>分／回</span></div><div><strong id="progress-text">0 / 14</strong><span>復習完了（端末内の記録）</span></div></div><div class="progress-track"><span id="progress-bar"></span></div><section class="overview"><h2>この授業で身につける力</h2><p>基本操作を確実に実行し、データやAIの社会的な意味を理解し、結果を検証して自分の問題を解決する力を身につけます。</p><p>旧教材の「余談」を中心に再編した2027年度の計画案です。各回の実際の操作画面・操作チュートリアル・別の題材による完成見本・配布ファイル・提出前チェックを順に利用し、実資料の出典と限界を検証します。<a href="{OLD}">2026年度の授業資料</a>も参照できます。</p></section>{groups}'''
+home=f'''<div class="hero"><div class="eyebrow">北星学園大学 · 2027年度</div><h1>AI時代の<br>情報・人間・社会</h1><p>情報技術によって世界はどう変わるのか。<br>Word・Excel・生成AIを使い、その問いを自分で確かめる。</p><div class="hero-actions"><a class="primary" href="week01.html">第1回の授業へ</a><a class="secondary" href="guide.html">授業の進め方・評価</a><a class="secondary" href="guide.html#office-setup">Office・大学アカウントの準備</a><a class="secondary" href="guide.html#ai-start">生成AIの選び方・使い方</a></div></div><div class="course-summary"><div><strong>14</strong><span>授業回</span></div><div><strong>100</strong><span>分／回</span></div><div><strong id="progress-text">0 / 14</strong><span>復習完了（端末内の記録）</span></div></div><div class="progress-track"><span id="progress-bar"></span></div><section class="overview"><h2>この授業で身につける力</h2><p>基本操作を確実に実行し、データやAIの社会的な意味を理解し、結果を検証して自分の問題を解決する力を身につけます。</p><p>各回は「要点・実資料 → 課題 → 操作画面・完成見本」の順で学びます。詳しい手順は必要に応じて開いてください。<a href="{OLD}">2026年度の授業資料</a>も参照できます。</p></section>{groups}'''
 (D/'index.html').write_text(shell('授業トップ','home',home),encoding='utf-8')
 guide='''<div class="breadcrumb"><a href="index.html">授業トップ</a> / 授業の進め方</div><h1>授業の進め方・評価</h1><p class="lead">操作そのものだけではなく、情報が社会と人間に何をもたらすかを問い、道具を使って検証します。</p><section><h2>授業の構成</h2><p>100分×14回。原則は概念20分、問題解決35分、基礎技能25分、検証15分、振り返り5分。必要に応じて実習時間を調整します。サイトの「画面で確認する基本操作」と「操作チュートリアル」で手順を確認し、「完成見本」で提出物の形式を確認してから配布資料を使い、最後に「提出前チェック」で成果物を確認します。授業外学習は各回平均4時間を目安に、指定教材・旧教材・応用課題・復習を行います。</p><h3>AI利用のルール</h3><p><a href="#ai-start">Copilot Chat・ChatGPT・Claudeの違いと使い方</a>。</p><ul><li>学習・応用課題では原則利用可。操作確認でAIを使わない場合は担当教員が指示します。</li><li>AIを利用した場合、任せた作業、確認根拠、自分で判断・変更した点を明記します。長い会話ログは不要です。</li><li>大学の個人アカウント情報、個人情報、学生の提出物、非公開の研究・大学資料を外部AIに入力しないでください。</li><li>特定の有料AIやプログラミング経験を必須としません。AIにアクセスできない場合も、各回の比較用例文、文字列判定、資料の独立確認のいずれかで実施できます。</li></ul></section>'''+AI_GUIDE+''''''+SETUP_GUIDE+'''<section id="submit-guide"><h2>実習の準備・保存・提出の共通手順</h2><p>PC操作が初めての方は<a href="week01.html#beginner">第1回の画面から始める</a>。ファイル操作は<a href="week03.html#beginner">第3回</a>、Excelの取り込みは<a href="week08.html#beginner">第8回</a>を参照。</p><ol class="tutorial-steps"><li>大学が案内した正規のMicrosoft 365・Moodleの入口から大学アカウントでログインします。パスワード・認証コード・学生の非公開資料をAIに送らないでください。</li><li>各回の「練習用資料・ひな形」のファイル名を押して取得します。ブラウザによっては表示されたファイルのメニューから保存できます。ダウンロードフォルダーを確認し、ドキュメント内に授業回ごとのフォルダーを作ります。</li><li>Word・Excelではファイル→名前を付けて保存を選び、Word文書（.docx）・Excelブック（.xlsx）を指定します。CSVはデータ交換用で、式や書式・複数シートを保存する提出用のブックとは区別してください。第8回の観測値CSVは原表記の確認にメモ帳を使い、Excelで上書き保存しないでください。</li><li>提出前にファイルを開き直し、名前・形式・内容・出典・個人情報が入っていないかを確認します。Moodleで該当する授業・課題を開き、提出ファイルの追加→ファイルを選択・アップロード→変更の保存→必要なら提出を確定。提出ステータスと期限を確認します。画面表示は大学の設定で異なります。</li><li>課題には、AIを利用した作業・元資料で確認したこと・自分で変更したことを記録してください。AIなしの比較方法も各回に掲載しています。提出前チェックは自分の確認専用で、Moodleへの提出にはなりません。</li></ol><p>操作途中で止まったら、該当回の「操作の道順と確認」を開き、直前の確認状態からやり直します。解決しない場合は、授業回・行った操作・表示されたエラー（個人情報を除く）を教員へ伝えてください。基本操作はWindowsのMicrosoft 365デスクトップ版に合わせた記載です。Mac、Web版、学内認証・印刷・Teams・INFOSSは利用環境によって名称や手順が異なるため、正式な学内設定や提出期限等はMoodleの指定に従ってください。</p></section><section><h2>成績評価（計画案）</h2><div class="grade-bar"><span style="width:30%">30</span><span style="width:40%">40</span><span style="width:15%">15</span><span style="width:15%">15</span></div><div class="table-wrap"><table><thead><tr><th>評価項目</th><th>点</th><th>評価すること</th></tr></thead><tbody><tr><td>基本操作の到達度</td><td>30</td><td>第1〜13回：指定操作を本人が実行できる</td></tr><tr><td>実験・問題解決</td><td>40</td><td>第1〜13回：目的に応じた成果物と説明</td></tr><tr><td>検証・応用能力</td><td>15</td><td>第5・10・11・12・13回：各3点、根拠・確認・修正</td></tr><tr><td>最終課題</td><td>15</td><td>第14回：基礎実技6点、問題解決6点、条件変更3点</td></tr></tbody></table></div><p>基礎技能は指定項目を確認し、必要に応じて再実習を行います。応用課題は目的の達成・根拠の明確さ・説明や再現性を評価します。考え方や意見の方向、有料サービスの使用、見栄えそのものは成績に反映しません。</p><p>2026年度共通ルールでは、出席回数自体を得点化せず、欠席4回までが単位認定資格の条件でした。正式な2027年度の履修・遅延・再確認の取扱いは授業開始時に確定します。</p></section><section><h2>共通シラバスへの対応</h2><div class="table-wrap"><table><thead><tr><th>項目</th><th>扱う回</th></tr></thead><tbody>'''+''.join(f'<tr><td>{h(a)}</td><td>{h(b)}</td></tr>' for a,b in [('PC設定、Windows、メール、文字入力','第1〜2回'),('ファイル、クラウド、WWW、Teams、Moodle','第1〜3・8回'),('Word基本・図表・長文・応用','第4〜7回'),('Excel入力・表・編集','第8〜10回'),('グラフ・複合グラフ','第11回'),('並べ替え・フィルタ・ピボットテーブル','第12回'),('数式・関数・相対／絶対参照','第13回'),('社会とデータ・AI、倫理・情報セキュリティ','第1〜14回'),('総復習・応用','第14回')])+'''</tbody></table></div><p>2026年度の共通シラバスと『授業のてびき』を参照して再設計しています。2027年度の正式規定、教科書、開講日程は未確定です。INFOSSの詳細な指定範囲・修了基準はMoodleで告知します。</p></section>'''
+# Keep guidance in-place but place detailed instructions behind native disclosure.
+from lxml import html as _html
+_g=_html.fragment_fromstring(guide,create_parent='div')
+def _guide_fold(id_, summary, short, keep_table=False):
+    sec=_g.xpath(f'.//*[@id="{id_}"]')[0]
+    children=list(sec)
+    # Keep heading and, for AI, the comparison table visible.
+    keep={children[0]}
+    if keep_table:
+        keep.update(x for x in children if 'table-wrap' in x.get('class',''))
+    detail=_html.fragment_fromstring(fold(summary,''))
+    box=detail.xpath('./div')[0]
+    for x in children:
+        if x not in keep: box.append(x)
+    shortnode=_html.fragment_fromstring(short)
+    sec.insert(1,shortnode)
+    sec.append(detail)
+_guide_fold('ai-start','ログイン方法・設定・比較の練習・出典','<div><p>大学契約のCopilot Chatを基本に、ChatGPT・Claudeも任意で利用できます。有料契約は不要です。</p><ol class="visual-route"><li><a href="https://m365.cloud.microsoft/chat/">Copilot Chatを開く</a></li><li>大学メールでログイン</li><li>質問・比較する</li><li>根拠を確認する</li></ol><p>個人情報・非公開資料は入力しない。</p></div>',True)
+_guide_fold('office-setup','Windows・Macの詳しい設定、大学公式マニュアル','<div><p>大学アカウントでWord・Excelを利用できます。別途購入しないでください。</p><ol class="visual-route"><li><a href="https://pota.hokusei.ac.jp/campusweb/top.do">n☆starを開く</a></li><li>大学メールで認証</li><li>Microsoft 365 Appsをインストール</li><li>Word・Excelを起動</li></ol><p><a href="https://entry.hokusei.ac.jp/hgu/wp-content/uploads/2025/03/setup-06.pdf">大学公式の画面付きPDF（2025年）</a>　<a href="https://cgw.hokusei.ac.jp/ipc/byod/">最新の学内案内</a></p><div class="screen-grid"><figure class="screen-card"><a href="https://entry.hokusei.ac.jp/hgu/wp-content/uploads/2025/03/setup-06.pdf#page=13"><img src="assets/previews/office-13.webp" alt="Officeのインストールを選ぶ実画面"></a><figcaption>Officeのインストールを選択（大学公式PDF p.13）</figcaption></figure><figure class="screen-card"><a href="https://entry.hokusei.ac.jp/hgu/wp-content/uploads/2025/03/setup-06.pdf#page=16"><img src="assets/previews/office-16.webp" alt="Microsoft 365のインストール進行画面"></a><figcaption>インストール完了まで待つ（同 p.16）</figcaption></figure></div><p class="muted tiny">2025年公開版から操作画面を抜粋。最新の画面は大学の案内を確認してください。</p></div>')
+_guide_fold('submit-guide','保存・提出の詳しい手順とトラブル対応','<div><ol class="visual-route"><li>資料をダウンロード</li><li>Word／Excelで作業</li><li>.docx／.xlsxで保存</li><li>Moodleで提出を確認</li></ol><p>提出期限はMoodleで確認。CSVでの提出は指定がある場合のみ。</p></div>')
+guide=''.join(_html.tostring(x,encoding='unicode',method='html') for x in _g)
 (D/'guide.html').write_text(shell('授業の進め方・評価','guide',guide),encoding='utf-8')
 rows=''
 for i,(title,q,refs,concept,practice,task,submit,check,prep) in enumerate(lessons,1):
