@@ -63,3 +63,17 @@
 @media(max-width:600px){.lesson-figure{padding:.8rem 0}.diagram-flow .diagram-node{border-top:0;border-left:1px solid #94a4b4;align-items:flex-start;text-align:left;width:100%}.diagram-arrow{align-self:center}.diagram-grid{gap:.65rem}.evidence-sheet{grid-template-columns:1fr}.slope-ticks{margin-left:4.5rem}.slope-row{grid-template-columns:4rem 1fr;gap:.5rem}.slope-pair span{font-size:.69rem}.mini-chart{height:150px}.axis-demo{padding:.2rem}.figure-table th,.figure-table td{font-size:.83rem}}
 .slope-pair span{border:0!important;padding-right:9px;transform:translateX(-100%)}.slope-pair span::after{content:"";position:absolute;right:-3px;top:3px;width:6px;height:6px;background:currentColor;border-radius:50%}.slope-pair{height:2rem}
 @media print{.lesson-figure{break-inside:avoid}.figure-fill,.alloc-wages,.alloc-profit,.mini-bar,.mini-point,.mini-segment,.axis-columns>div>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Primary evidence: restrained, source-led layout. */
+.primary-sources{border-top:1px solid #a9b5bd;padding-top:1rem;margin:1.7rem 0}
+.primary-sources li p{font-size:.9rem;color:#52606a;margin:.25rem 0 .9rem}
+.source-photo{display:block;max-width:100%;width:440px;height:auto;margin:0 auto;object-fit:contain}
+.source-quote{font-family:Georgia,"Noto Serif JP",serif;border-left:2px solid #aab8c2;background:none;padding:.3rem .9rem;margin:.55rem 0;line-height:1.8;color:#202c36}
+.file-tree{font-size:.9rem;white-space:pre-wrap;line-height:1.6;background:#f7f8f9;border:1px solid #d3d9df;padding:1rem}
+.weather-plot{display:flex;height:180px;padding:0 0 1.5rem;margin:1rem 0 1.8rem;gap:.5rem}
+.weather-axis{display:flex;flex-direction:column;justify-content:space-between;flex:none;width:3.6rem;font-size:.75rem}
+.weather-series{position:relative;display:flex;flex:1;background:repeating-linear-gradient(to top,transparent 0,transparent calc(20% - 1px),#dce1e6 calc(20% - 1px),#dce1e6 20%);border-bottom:1px solid #657888;border-left:1px solid #657888}
+.weather-series:before{content:"";position:absolute;bottom:60%;left:0;right:0;border-top:1px solid #758695}
+.weather-day{position:relative;flex:1;min-width:0}
+.weather-dot{position:absolute;left:50%;transform:translate(-50%,50%);width:6px;height:6px;background:#315b73;border-radius:50%}
+.weather-day small{position:absolute;bottom:-1.2rem;left:50%;transform:translateX(-50%);font-size:.65rem}
+.source-photo.composite-thumb{width:150px;max-width:100%;height:auto}
