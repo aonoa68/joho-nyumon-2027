@@ -1,0 +1,10 @@
+架空のファイルリスト（この名前で空の練習ファイルを作成してもよい）
+report.docx
+report_final.docx
+report_final2.docx
+2026-06_図書館案内.txt
+photo.jpg
+2027-04_授業メモ.txt
+schedule.xlsx
+schedule_old.xlsx
+課題：最新のレポート候補、図書館案内、予定表を探す。ファイル名だけで版を判定できない場合はその旨を記録。
