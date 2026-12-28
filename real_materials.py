@@ -5,7 +5,7 @@ from html import escape as h
 from figures import fig, table, bars, node, arrow, flow, grid, split, example, doc
 DATE='2026-12-28'
 NOTICE='https://www.hokusei.ac.jp/news/274937/'
-REPO='https://github.com/aonoa68/joho-nyumon-2027/tree/9ea6219e80f15a665dba1316a162442aec121fe2'
+REPO='https://github.com/aonoa68/joho-nyumon-2027/tree/a6b45f2faff17b047629684862db546ec190c4ab'
 SYNC='https://support.microsoft.com/ja-jp/onedrive/sync-your-computer-s-files-and-folders-with-onedrive'
 SHARE='https://support.microsoft.com/ja-jp/onedrive/share-files-and-folders-in-microsoft-onedrive'
 UN='https://www.un.org/about-us/universal-declaration-of-human-rights'
@@ -76,7 +76,7 @@ sentences=['吾輩は猫である。','名前はまだ無い。','どこで生�
 notice_rows=[('証明書の年内発送','2026/12/22まで'),('問い合わせ・申請受付の年内終了','2026/12/24 17:00'),('問い合わせ・申請受付の年始再開','2027/1/6 13:00')]
 en='All human beings are born free and equal in dignity and rights.'
 ja='すべての人間は、生れながらにして自由であり、かつ、尊厳と権利とについて平等である。'
-paths=['README.md','build.py','figures.py','lessons.py','docs/index.html','docs/week05.html','docs/assets/style.css','docs/assets/main.js','docs/data/weather.csv']
+paths=['README.md','build.py','figures.py','lessons.py','docs/index.html','docs/week05.html','docs/assets/style.css','docs/assets/main.js','docs/data/sapporo-weather.csv']
 def write_data():
     d=Path('docs/data');d.mkdir(exist_ok=True)
     # Delete obsolete generated exercise files only, not unrelated files.
@@ -92,7 +92,7 @@ def write_data():
     put('berkeley-admissions.csv',['department','gender','outcome','count'],[[d,g,o,n] for d,ma,mr,fa,fr in ucb for g,o,n in [('Male','Admitted',ma),('Male','Rejected',mr),('Female','Admitted',fa),('Female','Rejected',fr)]])
     put('souseki-excerpt.csv',['sentence_id','text'],enumerate(sentences,1))
     (d/'university-notice.txt').write_text('北星学園大学の公式通知（2026-12-21更新）の要約。過去の案内です。\n'+''.join(k+'：'+v+'\n' for k,v in notice_rows)+'年内発送期限を過ぎると、発送が1/6以降になる場合がある。\n出典：'+NOTICE+'\n確認日：'+DATE+'\n',encoding='utf-8')
-    (d/'repo-files.txt').write_text('2027年度教材リポジトリの改訂前スナップショットから抜粋。\n'+REPO+'\n'+'\n'.join(paths)+'\n',encoding='utf-8')
+    (d/'repo-files.txt').write_text('2027年度教材リポジトリの実資料版のスナップショットから抜粋。\n'+REPO+'\n'+'\n'.join(paths)+'\n',encoding='utf-8')
     (d/'udhr.txt').write_text('世界人権宣言 第1条 第1文（1948年）\n'+en+'\n'+ja+'\n原文：'+UN+'\n和訳（外務省仮訳）：'+MOFA+'\n',encoding='utf-8')
     (d/'photo-record.txt').write_text('NASA アポロ17号撮影記録\nAS17-148-22727 / 1972-12-07\n資料：'+NASA+'\n撮影日の確認：'+NASA_DATE+'\n比較画像：'+NASA_COMPOSITE+'\n画像：'+PHOTO+'\n利用条件：'+NASA_USE+'\n出典表記：NASA\n',encoding='utf-8')
     (d/'sources.txt').write_text('\n'.join(f'{name}\n{url}\n{note}\n' for i in range(1,15) for name,url,note in SOURCES[i]),encoding='utf-8')
@@ -100,7 +100,7 @@ def write_data():
 SOURCES={
 1:[('北星学園大学・証明書発行業務の休止',NOTICE,'2026/12/21更新の通知。要約した歴史的な事例。現在の手続き案内ではない。')],
 2:[('北星学園大学・証明書発行業務の休止',NOTICE,'実際の制度・日時を参照して練習用メールを作成する。実際には送信しない。')],
-3:[('教材のGitHubファイル一覧（改訂前）',REPO,'改訂前のコミットを固定。ファイル例は実在する公開パスから抜粋。'),('Microsoft：OneDriveの同期',SYNC,'製品の公式説明。'),('Microsoft：共有',SHARE,'共有・アクセス権の公式説明。')],
+3:[('教材のGitHubファイル一覧（実資料版）',REPO,'2026/12/28の実資料版コミットを固定。ファイル例は実在する公開パスから抜粋。'),('Microsoft：OneDriveの同期',SYNC,'製品の公式説明。'),('Microsoft：共有',SHARE,'共有・アクセス権の公式説明。')],
 4:[('国際連合：世界人権宣言',UN,'1948年の第1条第1文。英語原文。'),('外務省：世界人権宣言（仮訳文）',MOFA,'日本語の仮訳。唯一の正解訳ではない。')],
 5:[('NASA：Apollo 17画像アーカイブ',NASA,'フレームAS17-148-22727。画像番号と画像を照合。'),('NASA Science：撮影日',NASA_DATE,'1972/12/7、フレームIDも一致。'),('NASA：Blue Marble 2002',NASA_COMPOSITE,'Terra/MODISの4か月分の観測データを合成した公開画像。'),('NASA：画像利用ガイドライン',NASA_USE,'教育目的での利用条件とNASAの出典表示を確認。')],
 6:[('OECD：2025年平均年間賃金',OECD,'購買力平価換算、2025年価格の米ドル。国を選んだ抜粋。'),('OECD：米国の2025年値',USA,'同じ定義で米国の値を確認。'),('OECD：指標の定義',OECD_DEF,'雇用者の賃金をフルタイム換算。個人賃金やAIの因果効果ではない。')],
@@ -114,7 +114,7 @@ SOURCES={
 14:[('気象庁：札幌日別観測値',JMA,'2025年1月の固定記録。将来の予報・個々の道路状況ではない。'),('OECD：賃金統計',OECD,'代替テーマ用の公開資料。'),('青空文庫：吾輩は猫である',CAT,'代替テーマ用の原文。')]
 }
 def sources_html(i):
-    return '<section class="primary-sources"><h2>一次資料・データの出典</h2><p>資料確認日：'+DATE+'。数値・文章は公開資料からの抜粋または転記です。加工・計算は明示しています。</p><ul class="resource-list">'+''.join(f'<li><a href="{h(url,quote=True)}">{h(name)}</a><p>{h(note)}</p></li>' for name,url,note in SOURCES[i])+'</ul></section>'
+    return '<section class="primary-sources"><h2>一次資料・データの出典</h2><p>資料確認日：'+DATE+('（国​​内求人は2026-12-29）'.replace('​​','') if i==9 else '')+'。数値・文章は公開資料からの抜粋または転記です。加工・計算は明示しています。</p><ul class="resource-list">'+''.join(f'<li><a href="{h(url,quote=True)}">{h(name)}</a><p>{h(note)}</p></li>' for name,url,note in SOURCES[i])+'</ul></section>'
 downloads={1:[('公式通知の要約','university-notice.txt')],2:[('公式通知の要約','university-notice.txt')],3:[('公開ファイル一覧','repo-files.txt')],4:[('世界人権宣言の対訳','udhr.txt')],5:[('NASA写真の来歴','photo-record.txt')],6:[('OECD平均年間賃金（4か国）','oecd-wages.csv')],7:[('NASA写真の来歴','photo-record.txt')],8:[('札幌2025年1月の日別観測値','sapporo-weather.csv')],9:[('O*NET求人の技能記載率','onet-skills.csv')],10:[('airquality 1973年5月1〜10日','airquality-may.csv')],11:[('札幌日別観測値','sapporo-weather.csv'),('OECD賃金','oecd-wages.csv')],12:[('Berkeley大学院入試の24セル集計','berkeley-admissions.csv')],13:[('吾輩は猫である：冒頭8文','souseki-excerpt.csv')],14:[('札幌の日別観測値','sapporo-weather.csv'),('OECD賃金','oecd-wages.csv'),('吾輩は猫である','souseki-excerpt.csv'),('データ出典一覧','sources.txt')]}
 def apply_lessons(lessons):
     p={
@@ -160,7 +160,7 @@ def figures_for(i):
     f={
     1:(fig('大学公式通知から確認する3つの日時',table(['項目','通知に示された時点'],notice_rows),'出典：北星学園大学、2026/12/21更新。過去の案内の要約。'),fig('回答を評価するための照合表',table(['確認する事実','どの資料に戻るか'],[['年内発送','発送についての記述'],['年内受付','問い合わせ・申請受付の記述'],['年始再開','再開日時の記述']]),'AI回答は学生が生成する。表は照合手順であってAIが実際に回答した内容ではない。')),
     2:(fig('実際の通知：受付と発送は別の期限',table(['項目','日時'],notice_rows),'出典：北星学園大学。発送期限・受付期限を区別する。'),fig('相手が行動できる案内の構成',table(['問うこと','通知から得られる情報'],[['いつまでに手続き？','受付は12/24 17:00まで'],['いつ発送される？','年内発送は12/22まで'],['次はいつ？','1/6 13:00に受付再開']]),'実際の通知を根拠に書き直す。年内発送期限を過ぎると発送が1/6以降になる場合があり、現在の受付案内ではない。')),
-    3:(fig('実在する授業サイトのファイル構成','<pre class="file-tree">joho-nyumon-2027/\n├ README.md\n├ build.py\n├ docs/\n│  ├ index.html\n│  ├ week05.html\n│  ├ assets/\n│  │  ├ style.css\n│  │  └ main.js\n│  └ data/\n│     └ weather.csv（改訂前）\n</pre>','改訂前の公開コミットから抜粋。現在版ではweather.csvを実測データに置き換えた。'),fig('同期と共有の違い',table(['操作','公式資料で確認すること'],[['PCとOneDriveの同期','ファイルを複数端末で更新'],['共有リンク','誰が閲覧・編集できるか'],['検索','名前・内容から見つける']]),'Microsoft公式説明に基づく概念の整理。実際の検索時間は各自で測定。')),
+    3:(fig('実在する授業サイトのファイル構成','<pre class="file-tree">joho-nyumon-2027/\n├ README.md\n├ build.py\n├ docs/\n│  ├ index.html\n│  ├ week05.html\n│  ├ assets/\n│  │  ├ style.css\n│  │  └ main.js\n│  └ data/\n│     └ sapporo-weather.csv\n</pre>','実資料版の公開コミットから抜粋。教材の場所と拡張子を確認する。'),fig('同期と共有の違い',table(['操作','公式資料で確認すること'],[['PCとOneDriveの同期','ファイルを複数端末で更新'],['共有リンク','誰が閲覧・編集できるか'],['検索','名前・内容から見つける']]),'Microsoft公式説明に基づく概念の整理。実際の検索時間は各自で測定。')),
     4:(fig('世界人権宣言 第1条 第1文','<blockquote class="source-quote" lang="en">'+h(en)+'</blockquote><blockquote class="source-quote">'+h(ja)+'</blockquote>','英語原文：国連、1948年。日本語：外務省仮訳。'),fig('対訳の対応を調べる',table(['英語','公表された日本語の対応'],[['born free','生れながらにして自由'],['dignity','尊厳'],['rights','権利']]),'公式仮訳も翻訳の一つ。異なる訳で何が保持され、何が変わるか原文から確かめる。')),
     5:(fig('実写真：アポロ17号から見た地球',photo(),'NASA、1972年12月7日。公開画像AS17-148-22727。生成画像ではない。'),fig('観測データを合成した画像との比較',f'<a href="{h(NASA_COMPOSITE)}"><img class="source-photo composite-thumb" src="{h(COMPOSITE_IMG,quote=True)}" width="150" height="150" alt="衛星観測データから合成した2002年の地球像。"></a><p class="figure-legend">NASA Earth Observatory / Blue Marble 2002（元資料で拡大）。Terra/MODISの4か月分の観測から作成。</p>'+table(['主張','根拠'],[['地球の像が写る','表示された画像'],['撮影日 1972/12/7','NASA Scienceの解説'],['2002年画像','4か月の衛星観測を合成'],['Apollo 17・フレーム22727','NASAの画像ID'],['画像だけで正確な撮影日時を判断','困難。撮影記録が必要']]),'画像の見た目と来歴を分けて記録する。NASAによる教育利用の条件も参照。')),
     6:(fig('2025年の平均年間賃金：4か国',bars([(n,v,'cool' if n=='日本' else 'neutral') for n,v in wages],100000,'ドル','米ドル・購買力平価換算・2025年価格'),'OECD、Full-time equivalent。国を選んだ抜粋。米国は日本の約1.73倍。'),fig('この賃金統計だけでは検証できない因果経路',flow(node('AI利用','導入率・用途を測る'),arrow(),node('生産性','産出・投入を測る'),arrow(),node('賃金','配分・制度も測る')),'因果仮説の模式図。観測点は賃金のみであり、両国の差をAIの効果とは断定できない。')),

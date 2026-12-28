@@ -14,3 +14,14 @@ $("a-share")?.addEventListener("input",simulate);$("b-share")?.addEventListener(
 const rows=[];function readingRender(){const tbody=$("reading-rows");if(!tbody)return;tbody.replaceChildren();rows.forEach((r,i)=>{const tr=document.createElement("tr");r.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});const td=document.createElement("td"),button=document.createElement("button");button.textContent="削除";button.addEventListener("click",()=>{rows.splice(i,1);readingRender()});td.append(button);tr.append(td);tbody.append(tr)});$("export-reading").disabled=!rows.length;$("reading-info").textContent=rows.length?rows.length+"件を記録しました。":"まだ記録はありません。"}
 $("reading-form")?.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);rows.push([String(f.get("date")),String(f.get("temp")),String(f.get("precip"))]);readingRender();e.currentTarget.reset()});
 $("export-reading")?.addEventListener("click",()=>{const quote=v=>'"'+String(v).replace(/^[=+@](?!$)/,"'$&").replaceAll('"','""')+'"';const csv="\ufeff"+[["date","mean_C","precip_mm_original"],...rows].map(r=>r.map(quote).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="sapporo-transcribed.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+
+// Self-checks are local study notes, never submissions or scores.
+let checks={};
+try { const c=JSON.parse(localStorage.getItem("joho2027-checks")||"{}");if(c&&typeof c==="object"&&!Array.isArray(c))checks=c; } catch {}
+document.querySelectorAll("[data-check]").forEach(el=>{
+  el.checked=checks[el.dataset.check]===true;
+  el.addEventListener("change",()=>{
+    checks[el.dataset.check]=el.checked;
+    try {localStorage.setItem("joho2027-checks",JSON.stringify(checks));}catch{}
+  });
+});

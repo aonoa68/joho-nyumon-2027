@@ -6,9 +6,9 @@ https://www.hokusei.ac.jp/news/274937/
 https://www.hokusei.ac.jp/news/274937/
 実際の制度・日時を参照して練習用メールを作成する。実際には送信しない。
 
-教材のGitHubファイル一覧（改訂前）
-https://github.com/aonoa68/joho-nyumon-2027/tree/9ea6219e80f15a665dba1316a162442aec121fe2
-改訂前のコミットを固定。ファイル例は実在する公開パスから抜粋。
+教材のGitHubファイル一覧（実資料版）
+https://github.com/aonoa68/joho-nyumon-2027/tree/a6b45f2faff17b047629684862db546ec190c4ab
+2026/12/28の実資料版コミットを固定。ファイル例は実在する公開パスから抜粋。
 
 Microsoft：OneDriveの同期
 https://support.microsoft.com/ja-jp/onedrive/sync-your-computer-s-files-and-folders-with-onedrive
@@ -81,6 +81,26 @@ https://www.jma.go.jp/jma/kishou/info/coment.html
 O*NET OnLine：Data Entry Keyersの技能記載率
 https://www.onetonline.org/link/hot_tech/43-9021.00
 米国全土、Lightcast求人データ、2025/7/1〜2026/6/30。4技能の抜粋。ページの更新で集計期間が変わる。
+
+東京海洋大学：船舶・海洋オペレーションセンター 事務補佐員
+https://www.kaiyodai.ac.jp/overview/recruit/clerk02/r90129.html
+2026/12/25掲載。公開募集要項の応募資格を要約。確認日：2026-12-29。募集終了後も教材として使用。
+
+財務省関東財務局：筑波出張所 事務補助員
+https://lfb.mof.go.jp/kantou/mito/pagekt_cnt_20261211004.html
+2026/12/21更新。公開募集要項の職務内容・応募要件を要約。確認日：2026-12-29。募集終了後も教材として使用。
+
+東北大学：産学共創企画課 事務補佐員
+https://www.rpip.tohoku.ac.jp/jp/aboutus/recruit/detail---id-1289.html
+2026/12/23掲載。公開募集要項の応募資格を要約。確認日：2026-12-29。募集終了後も教材として使用。
+
+法政大学：専任事務職員（既卒者）
+https://www.hosei.ac.jp/saiyo/sennin_kisotsu/
+2026/4/1採用。公開募集要項の応募資格・職員像を要約。確認日：2026-12-29。募集終了後も教材として使用。
+
+和洋女子大学：AI・デジタル支援専門職
+https://www.wayo.ac.jp/application/files/9717/6949/5886/shokuin_bosyu_digital202604-2.pdf#page=1
+2026/4/1採用予定。公開募集要項の応募資格・応募書類を要約。確認日：2026-12-29。募集終了後も教材として使用。
 
 R datasets：airquality
 https://www.stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/airquality.html

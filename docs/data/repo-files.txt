@@ -1,5 +1,5 @@
-2027年度教材リポジトリの改訂前スナップショットから抜粋。
-https://github.com/aonoa68/joho-nyumon-2027/tree/9ea6219e80f15a665dba1316a162442aec121fe2
+2027年度教材リポジトリの実資料版のスナップショットから抜粋。
+https://github.com/aonoa68/joho-nyumon-2027/tree/a6b45f2faff17b047629684862db546ec190c4ab
 README.md
 build.py
 figures.py
@@ -8,4 +8,4 @@ docs/index.html
 docs/week05.html
 docs/assets/style.css
 docs/assets/main.js
-docs/data/weather.csv
+docs/data/sapporo-weather.csv

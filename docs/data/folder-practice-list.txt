@@ -1,0 +1,7 @@
+第3回・実ファイル6点（このサイトの配布資料）
+university-notice.txt : 大学の公式通知要約
+udhr.txt : 世界人権宣言の対訳
+photo-record.txt : NASA画像の記録
+sapporo-weather.csv : 札幌観測値
+oecd-wages.csv : OECD平均年間賃金
+souseki-excerpt.csv : 夏目漱石の原文

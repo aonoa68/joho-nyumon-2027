@@ -77,3 +77,24 @@
 .weather-dot{position:absolute;left:50%;transform:translate(-50%,50%);width:6px;height:6px;background:#315b73;border-radius:50%}
 .weather-day small{position:absolute;bottom:-1.2rem;left:50%;transform:translateX(-50%);font-size:.65rem}
 .source-photo.composite-thumb{width:150px;max-width:100%;height:auto}
+
+/* Independent study: instructions and examples in a handout-like hierarchy. */
+.lesson-jumps{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:1.2rem 0 1.75rem;padding:.75rem 0;border-top:1px solid #aab8c1;border-bottom:1px solid #d1d9de;font-size:.9rem}
+.lesson-jumps a{font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+#materials,#tutorial,#downloads,#assignment,#submission-check,#submit-guide{scroll-margin-top:5rem}
+.tutorial{border-top:2px solid #596f80;margin-top:2rem;padding-top:1rem}
+.tutorial-start{font-size:.94rem;border-left:3px solid #8296a4;padding:.65rem .85rem;background:#f4f6f7}
+.tutorial-steps{padding-left:1.65rem;line-height:1.8}
+.tutorial-steps li{padding-left:.3rem;margin:.7rem 0}
+.tutorial-steps li::marker{font-weight:700;color:#36556e}
+.practice-example{border-top:1px solid #a9b9c5;border-bottom:1px solid #c6d0d6;padding:.9rem 0;margin:1.4rem 0}
+.practice-example h3{font-size:1.04rem;margin:0 0 .75rem}
+.practice-code{font-size:.9rem;background:#f4f6f7;border:1px solid #d4dce1;padding:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+.tutorial-note{font-size:.91rem;color:#54616c}
+.submission-check{margin-top:2rem;border-top:1px solid #a9b8c2;padding-top:1rem}
+.checklist{display:grid;gap:.5rem;margin:.8rem 0}
+.checklist label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid #e0e5e9;font-weight:400}
+.checklist input{width:1.15rem;height:1.15rem;flex:none;margin:.25rem 0 0;accent-color:#315b73}
+.checklist input:checked+span{color:#315b73}
+@media(max-width:600px){.lesson-jumps{font-size:.85rem;gap:.5rem .85rem}.tutorial-steps{padding-left:1.4rem}.practice-code{font-size:.83rem}.checklist label{min-height:2.3rem}}
+@media print{.lesson-jumps{display:none}.practice-example,.checklist label{break-inside:avoid}}
