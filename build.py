@@ -61,7 +61,7 @@ def lesson_page(i):
 {beginner(i)}
 {tutorial}
 {completed(i)}
-<section id="assignment" class="assignment"><div class="section-head"><h2>課題</h2><span class="points">{sum(score(i))}点</span></div><p class="lead">{h(task)}</p><h3>提出物</h3><p>{h(submit)}</p><h3>確認・評価</h3><p>{h(check)}</p><p><strong>配点：</strong>{ss}</p><p>提出先・期限：Moodleの指示を確認。AI利用を明記し、根拠・確認方法・変更箇所を必要に応じて記録してください。基本技能確認では担当教員の指示に従います。<a href="guide.html#submit-guide">保存・提出の共通手順</a>も確認してください。</p></section>
+<section id="assignment" class="assignment"><div class="section-head"><h2>課題</h2><span class="points">{sum(score(i))}点</span></div><p class="lead">{h(task)}</p><h3>提出物</h3><p>{h(submit)}</p><h3>確認・評価</h3><p>{h(check)}</p><p><strong>配点：</strong>{ss}</p><p>{("比較表の提出先・期限：Moodleの指示を確認。受講確認メールは本文に記載した担当教員へ送信。返信を待たずに比較表を提出する。" if i==1 else "提出先・期限：Moodleの指示を確認。")}AI利用を明記し、根拠・確認方法・変更箇所を必要に応じて記録してください。基本技能確認では担当教員の指示に従います。<a href="guide.html#submit-guide">保存・提出の共通手順</a>も確認してください。</p></section>
 {final_check}
 <section><h2>振り返り</h2><p>今日扱った問いについて、最初の考えと、実習後に変わった点を一つずつメモしましょう。</p><label class="done"><input type="checkbox" data-week="{i}"> この回の復習を完了（このブラウザにのみ保存）</label></section>
 <div class="pager">{f'<a href="{filename(i-1)}">前の授業</a>' if i>1 else '<a href="index.html">授業トップ</a>'}{f'<a href="{filename(i+1)}">次の授業</a>' if i<14 else '<a href="assignments.html">課題一覧</a>'}</div>'''

@@ -24,6 +24,13 @@ async function make(i,spec){
   }
   // Task examples use row 1 as the header to match lesson cell addresses.
   sheet.freezePanes.freezeRows(1);sheet.showGridLines=true;
+  if(i==='1'&&s.name==='比較表'){
+   for(const [c,width] of Object.entries({A:38,B:25,C:18,D:20,E:16,F:40}))sheet.getRange(c+':'+c).format.columnWidth=width;
+   sheet.getRange('A1:F4').format.wrapText=true;
+   sheet.getRange('A1:F4').format.rowHeight=32;
+   sheet.getRange('B6:B8').format.wrapText=true;
+   sheet.getRange('B6:B8').format.rowHeight=40;
+  }
   if(i==='13'&&s.name==='分類'){sheet.getRange('M2:M7').setNumberFormat('0.0%');sheet.getRange('N:N').format.columnWidth=25}
   if(i==='12'&&s.name==='集計'){sheet.getRange('F2:G6').setNumberFormat('0.0%');sheet.getRange('J2:L3').setNumberFormat('0.0%')}
   if(i==='10'&&s.name==='加工'){sheet.getRange('F2:F11').setNumberFormat('0.00');sheet.getRange('I:I').format.columnWidth=20}
