@@ -51,18 +51,18 @@ EXTRA={
 ('集計の位置','K1=文数、K2=COUNTAの式。L1=件数、M1=比率。N列に「自分 猫・人間・場所」「比較 猫・人間・場所」6行のラベル。L2:L7はC〜HのCOUNTIF、M2:M7は件数÷$K$2。Ctrl＋Zまたは元の値を再入力して変更テストを戻す。')],
 14:[('迷ったら条件比較を選ぶ','問い＝「今回のデータで指定した条件に該当する日数はいくつか」。原データシートと分析シートを作成。同じ変数で閾値を2種類選び、結果と差分、式を記録。降水量は原表E列を数値化したF列で集計する。分析のC列は条件文字列、D列は該当日数とし、C1:D3からグラフを作る。グラフをクリック→Ctrl＋C→WordでCtrl＋V。グラフの下にデータ名・期間・単位。WordとExcelを両方開き直し、保存先を確認。')]
 }
-def screens(keys):
+def screens(keys,anchor=False):
     figures=[]
     for k in keys:
         img,url,title,look=SCREEN[k]
-        figures.append(f'<figure class="screen-card"><a href="{h(url)}" target="_blank" rel="noopener"><img src="{h(img)}" alt="{h(title)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><strong>{h(title)}</strong><p>{h(look)}</p><a href="{h(url)}" target="_blank" rel="noopener">Microsoft公式の操作説明・画面（外部）</a></figcaption></figure>')
+        figures.append(f'<figure class="screen-card"'+(f' id="screen-{k}"' if anchor else '')+f'><a href="{h(url)}" target="_blank" rel="noopener"><img src="{h(img)}" alt="{h(title)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><strong>{h(title)}</strong><p>{h(look)}</p><a href="{h(url)}" target="_blank" rel="noopener">Microsoft公式の操作説明・画面（外部）</a></figcaption></figure>')
     return '<div class="screen-grid">'+''.join(figures)+'</div>'
 def operation_route(i):
     if i not in ROUTES:
         return screens(SC[i])
     rows=[]
-    for title,action,check,keys in ROUTES[i]:
-        rows.append(f'<li><h4>{h(title)}</h4><p>{h(action)}</p><p class="route-check"><strong>ここまでの確認：</strong>{h(check)}</p>'+ (screens(keys) if keys else '')+'</li>')
+    for j,(title,action,check,keys) in enumerate(ROUTES[i],1):
+        rows.append(f'<li id="operation-step-{j}"><h4>{h(title)}</h4><p>{h(action)}</p><p class="route-check"><strong>ここまでの確認：</strong>{h(check)}</p>'+ (screens(keys) if keys else '')+'</li>')
     links=''.join(f'<li><a href="{h(url)}" target="_blank" rel="noopener">{h(label)}（Microsoft公式）</a></li>' for label,url in OFFICIAL.get(i,[]))
     return '<section class="route-guide" id="operation-route"><h3>操作の道順と確認</h3><ol class="route-list">'+''.join(rows)+'</ol>'+('<ul class="resource-list">'+links+'</ul>' if links else '')+'</section>'
 def beginner(i):

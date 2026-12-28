@@ -83,7 +83,12 @@ function revealReference() {
     if (parent.tagName === 'DETAILS' && !parent.open) { parent.open = true; changed = true; }
     parent = parent.parentElement;
   }
-  if (changed) target.scrollIntoView({block:'start'});
+  if (changed) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
 }
 window.addEventListener('hashchange', revealReference);
+// Reopen a previously collapsed target even when the same hash is clicked again.
+document.addEventListener('click', (event) => {
+  const a = event.target.closest('a[href^="#"]');
+  if (a && a.hash === location.hash) revealReference();
+});
 revealReference();
