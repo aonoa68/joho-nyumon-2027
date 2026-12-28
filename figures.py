@@ -1,5 +1,6 @@
 """Accessible, self-contained HTML teaching figures for the 2027 course."""
 from html import escape as h
+import math
 
 def node(title, note='', tone=''):
     return f'<div class="diagram-node {tone}"><strong>{h(title)}</strong>{f"<span>{h(note)}</span>" if note else ""}</div>'
@@ -37,9 +38,47 @@ def doc(title, items, tone=''):
 def example(text):
     return f'<div class="diagram-note">{h(text)}</div>'
 
+def matrix():
+    rows = [
+        ('自分で説明できる','簡素だが理解あり','高品質・理解あり'),
+        ('説明できない','未完成・理解不明','高品質でも理解不明'),
+    ]
+    return table(['本人の理解＼提出物','完成度：低','完成度：高'], rows, [(1,2)])
+
+def plot(title, x_label, y_label, kind, values):
+    # Small schematic plots: the coordinate system, not a decorative icon, conveys the relationship.
+    series=''
+    if kind in ('bar','hist'):
+        n=len(values)
+        for i,v in enumerate(values):
+            x=100*(i+.5)/n; w=100/n*(.96 if kind=='hist' else .56)
+            series+=f'<span class="mini-bar" style="left:{x-w/2:.2f}%;width:{w:.2f}%;height:{v}%"></span>'
+    else:
+        if kind=='line':
+            for (x,y),(x2,y2) in zip(values,values[1:]):
+                series+=f'<span class="mini-segment" style="left:{x}%;bottom:{y}%;--dx:{x2-x};--dy:{y2-y}"></span>'
+        for x,y in values:
+            series+=f'<span class="mini-point" style="left:{x}%;bottom:{y}%"></span>'
+    return f'<div class="plot-sample"><strong>{h(title)}</strong><div class="mini-chart"><div class="mini-y">{h(y_label)}</div><div class="mini-axes">{series}</div><div class="mini-x">{h(x_label)}</div></div></div>'
+
+def slopeplot():
+    pairs=[('簡単な案件',90,80),('難しい案件',50,40),('全体',55.7,76.4)]
+    blocks=[]
+    for name,a,b in pairs:
+        tone='reverse' if b>a else ''
+        blocks.append(f'<div class="slope-row {tone}"><strong>{h(name)}</strong><div class="slope-pair"><span class="slope-a" style="--value:{a}%">A {a:g}%</span><span class="slope-b" style="--value:{b}%">B {b:g}%</span></div></div>')
+    return '<div class="slope-chart"><div class="slope-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>'+''.join(blocks)+'</div>'
+
+def evidence_trace():
+    # Same reported event, differing evidence; no fabricated photograph is presented as a source.
+    return '<div class="evidence-sheet">'+doc('資料A｜記録が残っている',[('主張','ある日の現場の画像'),('一次資料','元ファイル、撮影者、撮影日時'),('確認','別資料と照合可能')])+doc('資料B｜出所が分からない',[('主張','同じ現場の画像'),('一次資料','なし。転載された画像のみ'),('確認','作成・編集の経緯は不明')])+'</div>'
+
+def word_occurrence():
+    return '<div class="word-example"><p class="sample-review">「<mark>値段</mark>は安いが、<mark>接客</mark>は遅い」</p><div class="word-to-data"><span>価格</span><b>1</b><span>接客</span><b>1</b><span>品質</span><b>0</b></div><p class="figure-legend">複数分類を許すルールの例：一つのレビューから複数の項目を記録する。</p></div>'
+
 FIGURES={
 1: (
- fig('成果物と理解は別のもの',flow(node('問い・目的','学生が設定する'),arrow(),node('作業','自力・AI・既存資料','cool'),arrow(),node('成果物','見た目や完成度','cool'))+flow(node('元資料・条件','正しさの基準'),arrow('照合'),node('本人の理解','説明・条件変更・修正','warm')), 'AIで成果物が良くなっても、本人が内容を説明し修正できるとは限らない。'),
+ fig('成果物と理解は別のもの',matrix(), 'AIで成果物が良くなっても、本人が内容を説明し修正できるとは限らない。'),
  fig('同じ案内文から二つの回答を比較',grid(doc('回答A', [('集合','10:00'),('持ち物','学生証')],'cool'),doc('回答B',[('集合','11:00'),('持ち物','学生証')],'warm'))+example('元の架空案内：集合10:00、持ち物は学生証。'), '答えの流暢さではなく、元文の記述と照合して判断する。架空の例。')),
 2: (
  fig('コミュニケーションは相手の行動まで含む',flow(node('送り手','目的・制約'),arrow(),node('メール','宛先・日時・行動','cool'),arrow(),node('受け手','理解して行動','warm')), '丁寧な言葉は手段の一つ。必要な情報がなければ行動にはつながらない。'),
@@ -51,7 +90,7 @@ FIGURES={
  fig('リアルタイム音声翻訳の処理',flow(node('音声','話者の発話'),arrow(),node('音声認識','文字列へ','cool'),arrow(),node('機械翻訳','別の言語へ','cool'),arrow(),node('音声生成','翻訳音声へ','warm')), '典型的な処理を概念的に分けた図。実際のシステムには音声から音声へ直接変換する方式もある。'),
  fig('同じ日本語でも、文脈で意味が分かれる',branch(node('「大丈夫です」','表現は同じ'),node('手助けは必要ですか？','No, thank you.（断る）','cool'),node('けがはありませんか？',"I'm fine.（無事を伝える）",'warm')), '翻訳例は架空の会話。文脈に基づき、何を伝えようとしているかを確認する。')),
 5: (
- fig('見た目と来歴は別々に評価する',grid('<div class="image-evidence"><div class="sample-picture" aria-hidden="true"><div></div></div><strong>画像A</strong><span>撮影日時・撮影者・元ファイルが確認可能</span></div>','<div class="image-evidence"><div class="sample-picture" aria-hidden="true"><div></div></div><strong>画像B</strong><span>投稿画像のみ。作成方法や元ファイルは不明</span></div>')+example('同程度に自然に見えても、確認できる根拠には差がある。'), '図は同じ風景の模式例で、実際の写真・生成画像の判別テストではない。来歴が把握できても画像の説明が正しいかは別に確認する。'),
+ fig('見た目と来歴は別々に評価する',evidence_trace(), '模式例。画像の見た目だけでなく、撮影・作成の経緯を確認する。来歴が把握できても画像の説明が正しいかは別に確認する。'),
  fig('画像を証拠として使う前に確認する',flow(node('画像を発見','主張との関係は？'),arrow(),node('一次資料を探す','撮影者・公開元・日時'),arrow(),node('照合','他資料・元画像・文脈','cool'),arrow(),node('判断','確認済み／保留／誤り','warm')), '見た目だけで真偽を断定せず、根拠と残る不確実性を記録する。')),
 6: (
  fig('AI導入から賃金までには複数の経路がある',flow(node('AI導入','業務の変化'),arrow(),node('生産性','投入に対する産出','cool'))+branch(node('生まれた付加価値','配分の仕組み・需要・交渉など'),node('労働者側','賃金・労働時間・雇用','cool'),node('企業側','利益・再投資など','warm')), '矢印は検討すべき仮説。AIを導入しただけで生産性や賃金が上昇することを意味しない。'),
@@ -70,12 +109,12 @@ FIGURES={
  fig('配布CSVの監査：値と判断を分ける',table(['元の記録','意味','扱い方'],[['空欄（分）','未観測の可能性','理由を確認'],['0 分','観測値ゼロ','欠損とは別'],['1 時間','単位が異なる','60分へ変換'],['4500 分','極端な値','根拠がなければ保留']],[(0,2),(3,2)]), '実際の監査では、同じIDが複数ある理由も確認する。元ファイルは保持し、加工用ファイルを分ける。')),
 11: (
  fig('同じ80と90でも軸の原点で見え方が変わる',grid('<div class="axis-demo"><strong>軸：0〜100</strong><div class="axis-columns"><div><b>80</b><span style="height:80%"></span><small>A</small></div><div><b>90</b><span style="height:90%"></span><small>B</small></div></div><span class="axis-base">基準 0</span></div>','<div class="axis-demo"><strong>軸：75〜100</strong><div class="axis-columns"><div><b>80</b><span style="height:20%"></span><small>A</small></div><div><b>90</b><span style="height:60%"></span><small>B</small></div></div><span class="axis-base">基準 75</span></div>'), 'どちらもA=80、B=90。差は10で変わらない。棒の長さを比較するグラフは原則としてゼロを起点にする。'),
- fig('知りたいことによって図を選ぶ',grid(node('棒グラフ','カテゴリーごとの量を比較','cool'),node('折れ線グラフ','時間に沿う変化を見る','cool'),node('ヒストグラム','数値の分布を見る','warm'),node('散布図','2変数の関係を見る','warm')), '同じ数値でも目的が異なれば、適切な可視化は変わる。')),
+ fig('知りたいことによって図を選ぶ',grid(plot('棒グラフ','カテゴリ','量','bar',[38,70,53,85]),plot('折れ線グラフ','時間','量','line',[(4,25),(27,48),(49,39),(72,68),(96,82)]),plot('ヒストグラム','値','度数','hist',[18,44,82,62,23]),plot('散布図','変数X','変数Y','scatter',[(12,20),(23,38),(30,24),(45,55),(49,40),(60,67),(72,58),(81,82),(91,70)])), '同じ数値でも目的が異なれば、適切な可視化は変わる。')),
 12: (
- fig('グループ別ではAが高いのに、全体で逆転する',table(['案件','サービスA','サービスB'],[['簡単','9/10 = 90%','80/100 = 80%'],['難しい','30/60 = 50%','4/10 = 40%'],['全体','39/70 ≈ 55.7%','84/110 ≈ 76.4%']],[(0,1),(1,1),(2,2)]), '配布の架空データ simpson.csv を集計。比率の分母が異なるため、単純平均ではなく件数で重み付けする。'),
+ fig('グループ別ではAが高いのに、全体で逆転する',slopeplot()+table(['案件','サービスA','サービスB'],[['簡単','9/10 = 90%','80/100 = 80%'],['難しい','30/60 = 50%','4/10 = 40%'],['全体','39/70 ≈ 55.7%','84/110 ≈ 76.4%']],[(0,1),(1,1),(2,2)]), '配布の架空データ simpson.csv を集計。比率の分母が異なるため、単純平均ではなく件数で重み付けする。'),
  fig('AとBでは扱う案件の構成が違う', '<div class="allocation"><strong>A：簡単10件＋難しい60件</strong><div class="allocation-bar"><span class="alloc-wages" style="flex:10">10</span><span class="alloc-profit" style="flex:60">60</span></div></div><div class="allocation"><strong>B：簡単100件＋難しい10件</strong><div class="allocation-bar"><span class="alloc-wages" style="flex:100">100</span><span class="alloc-profit" style="flex:10">10</span></div></div><div class="diagram-key"><span><i class="alloc-wages"></i>簡単</span><span><i class="alloc-profit"></i>難しい</span></div>', '各棒はサービス内の構成比（100%）。Bは簡単な案件が多いため、全体の成功率が高くなる。因果的な優劣までは確定しない。')),
 13: (
- fig('言語を数えるには、まず表現を変換する',flow(node('原文','値段は安いが接客は遅い'),arrow(),node('特徴・分類','価格／接客','cool'),arrow(),node('集計','各分類の件数','cool'))+example('否定・皮肉・複数の話題など、元の意味が単純なラベルでは失われることがある。'), '分類基準を定め、複数ラベルを許すか決めるだけでも結果は変わる。'),
+ fig('言語を数えるには、まず表現を変換する',word_occurrence()+example('否定・皮肉・複数の話題など、元の意味が単純なラベルでは失われることがある。'), '分類基準を定め、複数ラベルを許すか決めるだけでも結果は変わる。'),
  fig('人間とAIが異なる分類をした例',table(['架空レビュー','人間','AIの例'],[['値段は安い','価格','価格'],['店員の説明が丁寧','接客','接客'],['安くて対応も速い','価格','接客']],[(2,1),(2,2)])+example('件数を比べる前に、1レビュー1ラベルか複数ラベルか判断基準を揃える。'), '不一致はどちらかが必ず誤りという意味ではない。なぜ違ったかを原文とルールで確認する。')),
 14: (
  fig('人間とAIの協働を、検証のループにする',flow(node('人間','目的・条件を決める'),arrow(),node('AI・道具','案・計算・作業を支援','cool'),arrow(),node('人間','出力を検証・判断','warm'))+example('条件に合わなければ、目的・指示・データを見直してもう一度試す。'), '完成品を得るだけでなく、条件を変えたときに自分で対応できることが到達目標。'),
