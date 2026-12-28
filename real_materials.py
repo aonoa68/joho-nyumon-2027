@@ -5,6 +5,8 @@ from html import escape as h
 from figures import fig, table, bars, node, arrow, flow, grid, split, example, doc
 DATE='2026-12-28'
 NOTICE='https://www.hokusei.ac.jp/news/274937/'
+NOTICE_METHOD='https://www.hokusei.ac.jp/news/275566/'
+NOTICE_METHOD_SUMMARY='2026年12月14日の暫定案内：卒業生等は教育支援課（証明書担当、011-891-2731）へ電話し、本人確認・説明を受けた後、電話で案内された宛先へメールで申請する。年内発送を保証する申込期限は記載されていない。12月22日以降の申込みは翌年1月6日以降の発送となる場合がある。授業用の当時の案内であり、実際の申請・電話は行わない。'
 REPO='https://github.com/aonoa68/joho-nyumon-2027/tree/a6b45f2faff17b047629684862db546ec190c4ab'
 SYNC='https://support.microsoft.com/ja-jp/onedrive/sync-your-computer-s-files-and-folders-with-onedrive'
 SHARE='https://support.microsoft.com/ja-jp/onedrive/share-files-and-folders-in-microsoft-onedrive'
@@ -13,7 +15,9 @@ MOFA='https://www.mofa.go.jp/Mofaj/Gaiko/udhr/1b_001.html'
 NASA='https://esrs.jsc.nasa.gov/SearchPhotos/photo.pl?frame=22727&mission=AS17&roll=148'
 PHOTO='https://esrs.jsc.nasa.gov/DatabaseImages/EFS/lowres/AS17/AS17-148-22727.JPG'
 NASA_DATE='https://science.nasa.gov/resource/the-blue-marble/'
-NASA_COMPOSITE='https://science.nasa.gov/resource/blue-marble-2002/'
+NASA_COMPOSITE='https://svs.gsfc.nasa.gov/hyperwall/index/data/a030000/a030600/a030614/blue_marble_modis_north_america_caption.txt.html'
+NASA_IMAGE_PAGE='https://science.nasa.gov/resource/blue-marble-2002/'
+NASA_PERIOD='陸域・沿岸海域は2001年6〜9月の観測、雲は2日分のMODIS画像の合成。2002年は画像の公開年。'
 COMPOSITE_IMG='https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/1/1-bluemarble_west-1.jpg?fit=clip&h=150&w=150'
 NASA_USE='https://www.nasa.gov/nasa-brand-center/images-and-media/'
 LOCAL_PHOTO='assets/nasa/apollo17-as17-148-22727.jpg'
@@ -94,25 +98,25 @@ def write_data():
     put('airquality-may.csv',['day','Ozone_ppb','Solar_R_langley','Wind_mph','Temp_F'],[[i,*r] for i,r in enumerate(air,1)])
     put('berkeley-admissions.csv',['department','gender','outcome','count'],[[d,g,o,n] for d,ma,mr,fa,fr in ucb for g,o,n in [('Male','Admitted',ma),('Male','Rejected',mr),('Female','Admitted',fa),('Female','Rejected',fr)]])
     put('souseki-excerpt.csv',['sentence_id','text'],enumerate(sentences,1))
-    (d/'university-notice.txt').write_text('北星学園大学の公式通知（2026-12-21更新）の要約。過去の案内です。\n'+''.join(k+'：'+v+'\n' for k,v in notice_rows)+'年内発送期限を過ぎると、発送が1/6以降になる場合がある。\n出典：'+NOTICE+'\n確認日：'+DATE+'\n',encoding='utf-8')
+    (d/'university-notice.txt').write_text('北星学園大学の公式通知（2026-12-21更新）の要約。過去の案内です。\n'+''.join(k+'：'+v+'\n' for k,v in notice_rows)+'年内発送の時点を過ぎると、発送が1/6以降になる場合がある。\n'+NOTICE_METHOD_SUMMARY+'\n年末年始の通知：'+NOTICE+'\n暫定申請方法：'+NOTICE_METHOD+'\n確認日：'+DATE+'\n',encoding='utf-8')
     (d/'repo-files.txt').write_text('2027年度教材リポジトリの実資料版のスナップショットから抜粋。\n'+REPO+'\n'+'\n'.join(paths)+'\n',encoding='utf-8')
     (d/'udhr.txt').write_text('世界人権宣言 第1条 第1文（1948年）\n'+en+'\n'+ja+'\n原文：'+UN+'\n和訳（外務省仮訳）：'+MOFA+'\n',encoding='utf-8')
-    (d/'photo-record.txt').write_text('NASA アポロ17号撮影記録\nAS17-148-22727 / 1972-12-07\n資料：'+NASA+'\n撮影日の確認：'+NASA_DATE+'\n比較画像：'+NASA_COMPOSITE+'\n画像：'+PHOTO+'\n利用条件：'+NASA_USE+'\n出典表記：NASA\n',encoding='utf-8')
+    (d/'photo-record.txt').write_text('NASA アポロ17号撮影記録\nAS17-148-22727 / 1972-12-07\n資料：'+NASA+'\n撮影日の確認：'+NASA_DATE+'\n比較画像の観測・作成記録：'+NASA_COMPOSITE+'\n'+NASA_PERIOD+'\n画像掲載ページ：'+NASA_IMAGE_PAGE+'\n画像：'+PHOTO+'\n利用条件：'+NASA_USE+'\n出典表記：NASA\n',encoding='utf-8')
     (d/'sources.txt').write_text('\n'.join(f'{name}\n{url}\n{note}\n' for i in range(1,15) for name,url,note in SOURCES[i]),encoding='utf-8')
 
 SOURCES={
-1:[('北星学園大学・証明書発行業務の休止',NOTICE,'2026/12/21更新の通知。要約した歴史的な事例。現在の手続き案内ではない。')],
-2:[('北星学園大学・証明書発行業務の休止',NOTICE,'実際の制度・日時を参照して練習用メールを作成する。実際には送信しない。')],
+1:[('北星学園大学・証明書発行業務の休止',NOTICE,'2026年12月21日更新の通知の要約。年末年始の休止期間に関する案内であり、現在の手続きには使わない。')],
+2:[('北星学園大学・証明書発行業務の休止',NOTICE,'当時の日時を参照して練習用メールを作成する。実際には送信しない。'),('北星学園大学・暫定申請方法',NOTICE_METHOD,'2026年12月14日の案内。卒業生等の申請方法と連絡先。')],
 3:[('教材のGitHubファイル一覧（実資料版）',REPO,'2026/12/28の実資料版コミットを固定。ファイル例は実在する公開パスから抜粋。'),('Microsoft：OneDriveの同期',SYNC,'製品の公式説明。'),('Microsoft：共有',SHARE,'共有・アクセス権の公式説明。')],
 4:[('国際連合：世界人権宣言',UN,'1948年の第1条第1文。英語原文。'),('外務省：世界人権宣言（仮訳文）',MOFA,'日本語の仮訳。唯一の正解訳ではない。')],
-5:[('NASA：Apollo 17画像アーカイブ',NASA,'フレームAS17-148-22727。画像番号と画像を照合。'),('NASA Science：撮影日',NASA_DATE,'1972/12/7、フレームIDも一致。'),('NASA：Blue Marble 2002',NASA_COMPOSITE,'Terra/MODISの4か月分の観測データを合成した公開画像。'),('NASA：画像利用ガイドライン',NASA_USE,'教育目的での利用条件とNASAの出典表示を確認。')],
+5:[('NASA：Apollo 17画像アーカイブ',NASA,'フレームAS17-148-22727。画像番号と画像を照合。'),('NASA Science：撮影日',NASA_DATE,'1972/12/7、フレームIDも一致。'),('NASA：Blue Marble 2002',NASA_COMPOSITE,'陸域・沿岸海域は2001年6〜9月、雲は2日分のMODIS画像を合成。2002年は公開年。'),('NASA：画像利用ガイドライン',NASA_USE,'教育目的での利用条件とNASAの出典表示を確認。')],
 6:[('OECD：2025年平均年間賃金',OECD,'購買力平価換算、2025年価格の米ドル。国を選んだ抜粋。'),('OECD：米国の2025年値',USA,'同じ定義で米国の値を確認。'),('OECD：指標の定義',OECD_DEF,'雇用者の賃金をフルタイム換算。個人賃金やAIの因果効果ではない。')],
 7:[('NASA：画像利用ガイドライン',NASA_USE,'実際の公開画像の利用条件を確認。'),('個人情報保護委員会：個人情報に関するFAQ',PPC,'公開前に取扱いを判断するための公式資料。特定の個人情報は教材に入れない。'),('NASA：画像記録',NASA,'第5回の画像を同じ来歴から監査。'),('NASA Science：撮影日',NASA_DATE,'1972/12/7。')],
 8:[('気象庁：札幌の日別観測値（2025年1月）',JMA,'31日分の4変数を掲載値のまま転記。降水量の -- と 0.0 は原資料の表示を維持。'),('気象庁：コンテンツ利用について',JMA_USE,'出典表示・加工の明示。')],
 9:[('O*NET OnLine：Data Entry Keyersの技能記載率',ONET,'米国全土、Lightcast求人データ、2025/7/1〜2026/6/30。4技能の抜粋。ページの更新で集計期間が変わる。')],
 10:[('R datasets：airquality',AIR,'ニューヨーク、1973年5〜9月の観測。欠損NA、オゾンppb、風速mph、気温°F。'),('UC Berkeley授業資料：最初の10行',AIR_ROWS,'5/1〜5/10を転記。原記録の一部であり、全期間ではない。')],
 11:[('OECD：2025年平均年間賃金',OECD,'PPP換算・2025年価格。'),('OECD：米国値',USA,'日本と同定義の米国値。'),('気象庁：札幌日別観測値',JMA,'2025年1月の実測値。0.0mmと -- の意味は原資料に記載。')],
-12:[('R datasets：UCBAdmissions',UCB,'1973年、UC Berkeley大学院の6部門・4526応募記録の集計。'),('R vignette：24セルの元集計',UCB_ROWS,'性別・部門・合否別の人数を転記。歴史的データの男女分類による。')],
+12:[('R datasets：UCBAdmissions',UCB,'1973年、UC Berkeley大学院の6部門・4526応募記録の集計。'),('R vignette：24セルの元集計',UCB_ROWS,'性別・部門・合否別の人数を転記。性別の区分は1973年の元データの男女2分類に従う。')],
 13:[('青空文庫：夏目漱石『吾輩は猫である』',CAT,'著作権保護期間満了の作品。冒頭8文をルビ除去して転記し、文番号を付与。')],
 14:[('気象庁：札幌日別観測値',JMA,'2025年1月の固定記録。将来の予報・個々の道路状況ではない。'),('OECD：賃金統計',OECD,'代替テーマ用の公開資料。'),('青空文庫：吾輩は猫である',CAT,'代替テーマ用の原文。')]
 }
@@ -125,7 +129,7 @@ def apply_lessons(lessons):
     2:(0,'実際の大学公式通知を読み、卒業生向け・窓口担当向けの練習用メールを作成する。','公式通知を根拠に証明書を必要とする卒業生へ案内する練習メールを作る。受付終了と発送期限を混同しない。文面を修正して理由を説明する。'),
     3:(0,'公開リポジトリのファイルと配布CSV等を取得し、フォルダ作成、保存、移動、コピー、削除、改名、拡張子を確認する。','実物の教材ファイルを二通りの整理規則で配置し、3件の検索時間・誤りを実測。公開URLと保存先、共有権限も区別する。'),
     4:(0,'世界人権宣言第1条の英語原文と外務省仮訳を読み、AI訳・自分の訳・公式仮訳を比較する。','第1条の第1文について自分の訳とAI訳（または他者訳）を公式仮訳と照合。dignity、rights、free の訳の選択が読者の理解に与える影響を1ページで説明する。'),
-    5:(0,'NASAのアポロ17号写真と2002年の衛星観測合成画像を比較し、画像の見た目と来歴を区別する。','NASAの実写真と2002年の衛星観測合成画像をWordに挿入し、画像の特徴・撮影日または観測期間・作成方法・判断できない点を表にする。'),
+    5:(0,'NASAのアポロ17号写真と2002年公開の衛星観測合成画像を比較し、画像の見た目と来歴を区別する。','NASAの実写真と2002年公開の衛星観測合成画像をWordに挿入し、画像の特徴・撮影日または観測期間・作成方法・判断できない点を表にする。'),
     6:(0,'OECDの2025年平均年間賃金を日本・米国・韓国・ドイツで比較する。PPP換算の意味と定義を調べる。','OECD実測統計を引用した2ページの報告書を作る。日米賃金格差の大きさを示し、AI導入が格差を縮める／縮めない二仮説と検証に必要なデータを述べる。'),
     7:(0,'NASAの実写真とその利用ガイドライン、個人情報保護委員会の公開FAQを照合し、公開用資料の監査項目を作る。','NASA写真を掲載する公開用Word教材を作り、写真の出典・利用条件・公開範囲を監査する。個人情報を追加しない。判断根拠を記録する。'),
     8:(0,'気象庁の札幌観測値から3日分をページ内フォームに転記しCSV出力。原表と照合し、日付・数値・単位の意味を確認する。','札幌2025年1月の実データ31行・5列でExcel表を作り、変数・型・単位を明記。原資料の 0.0 と -- を区別し、観測していないものを挙げる。'),
@@ -162,18 +166,18 @@ def photo():
 def figures_for(i):
     f={
     1:(fig('大学公式通知から確認する3つの日時',table(['項目','通知に示された時点'],notice_rows),'出典：北星学園大学、2026/12/21更新。過去の案内の要約。'),fig('回答を評価するための照合表',table(['確認する事実','どの資料に戻るか'],[['年内発送','発送についての記述'],['年内受付','問い合わせ・申請受付の記述'],['年始再開','再開日時の記述']]),'AI回答は学生が生成する。表は照合手順であってAIが実際に回答した内容ではない。')),
-    2:(fig('実際の通知：受付と発送は別の期限',table(['項目','日時'],notice_rows),'出典：北星学園大学。発送期限・受付期限を区別する。'),fig('相手が行動できる案内の構成',table(['問うこと','通知から得られる情報'],[['いつまでに手続き？','受付は12/24 17:00まで'],['いつ発送される？','年内発送は12/22まで'],['次はいつ？','1/6 13:00に受付再開']]),'実際の通知を根拠に書き直す。年内発送期限を過ぎると発送が1/6以降になる場合があり、現在の受付案内ではない。')),
+    2:(fig('実際の通知：受付と発送は別の期限',table(['項目','日時'],notice_rows),'出典：北星学園大学。発送期限・受付期限を区別する。'),fig('相手が行動できる案内の構成',table(['問うこと','通知から得られる情報'],[['受付はいつまで？','12/24 17:00まで'],['年内発送の時点','12/22まで（申込期限ではない）'],['次はいつ？','1/6 13:00に受付再開'],['申請するには？','教育支援課へ電話後、案内されたメール宛先へ申請'],['年内発送を保証する申込期限','資料には明記されていない']]),'当時の通知・暫定案内に基づく。詳しい連絡先・条件は配布要約に記載。分からない期限を推測しない。実際の申請はしない。')),
     3:(fig('実在する授業サイトのファイル構成','<pre class="file-tree">joho-nyumon-2027/\n├ README.md\n├ build.py\n├ docs/\n│  ├ index.html\n│  ├ week05.html\n│  ├ assets/\n│  │  ├ style.css\n│  │  └ main.js\n│  └ data/\n│     └ sapporo-weather.csv\n</pre>','実資料版の公開コミットから抜粋。教材の場所と拡張子を確認する。'),fig('同期と共有の違い',table(['操作','公式資料で確認すること'],[['PCとOneDriveの同期','ファイルを複数端末で更新'],['共有リンク','誰が閲覧・編集できるか'],['検索','名前・内容から見つける']]),'Microsoft公式説明に基づく概念の整理。実際の検索時間は各自で測定。')),
     4:(fig('世界人権宣言 第1条 第1文','<blockquote class="source-quote" lang="en">'+h(en)+'</blockquote><blockquote class="source-quote">'+h(ja)+'</blockquote>','英語原文：国連、1948年。日本語：外務省仮訳。'),fig('対訳の対応を調べる',table(['英語','公表された日本語の対応'],[['born free','生れながらにして自由'],['dignity','尊厳'],['rights','権利']]),'公式仮訳も翻訳の一つ。異なる訳で何が保持され、何が変わるか原文から確かめる。')),
-    5:(fig('実写真：アポロ17号から見た地球',photo(),'NASA、1972年12月7日。公開画像AS17-148-22727。生成画像ではない。'),fig('観測データを合成した画像との比較',f'<a href="{h(NASA_COMPOSITE)}"><img class="source-photo composite-thumb" src="{h(LOCAL_COMPOSITE)}" width="600" height="600" alt="衛星観測データから合成した2002年の地球像。"></a><p class="figure-legend">NASA Earth Observatory / Blue Marble 2002。Terra/MODISの4か月分の観測から作成。<a href="{h(LOCAL_COMPOSITE)}" download>教材内の画像（JPG）を保存</a>。<a href="{h(COMPOSITE_SOURCE_600,quote=True)}">NASAの600px画像</a>。</p>'+table(['主張','根拠'],[['地球の像が写る','表示された画像'],['撮影日 1972/12/7','NASA Scienceの解説'],['2002年画像','4か月の衛星観測を合成'],['Apollo 17・フレーム22727','NASAの画像ID'],['画像だけで正確な撮影日時を判断','困難。撮影記録が必要']]),'画像の見た目と来歴を分けて記録する。NASAによる教育利用の条件も参照。')),
+    5:(fig('実写真：アポロ17号から見た地球',photo(),'NASA、1972年12月7日。公開画像AS17-148-22727。生成画像ではない。'),fig('観測データを合成した画像との比較',f'<a href="{h(NASA_COMPOSITE)}"><img class="source-photo composite-thumb" src="{h(LOCAL_COMPOSITE)}" width="600" height="600" alt="衛星観測データから合成した2002年の地球像。"></a><p class="figure-legend">NASA Earth Observatory / Blue Marble 2002。陸域・沿岸海域は2001年6〜9月、雲は2日分のMODIS画像を合成。2002年は公開年。<a href="{h(LOCAL_COMPOSITE)}" download>教材内の画像（JPG）を保存</a>。<a href="{h(COMPOSITE_SOURCE_600,quote=True)}">NASAの600px画像</a>。</p>'+table(['主張','根拠'],[['地球の像が写る','表示された画像'],['撮影日 1972/12/7','NASA Scienceの解説'],['2002年公開画像','陸域・沿岸海域の観測は2001年6〜9月、雲は2日分'],['Apollo 17・フレーム22727','NASAの画像ID'],['画像だけで正確な撮影日時を判断','困難。撮影記録が必要']]),'画像の見た目と来歴を分けて記録する。NASAによる教育利用の条件も参照。')),
     6:(fig('2025年の平均年間賃金：4か国',bars([(n,v,'cool' if n=='日本' else 'neutral') for n,v in wages],100000,'ドル','米ドル・購買力平価換算・2025年価格'),'OECD、Full-time equivalent。国を選んだ抜粋。米国は日本の約1.73倍。'),fig('この賃金統計だけでは検証できない因果経路',flow(node('AI利用','導入率・用途を測る'),arrow(),node('生産性','産出・投入を測る'),arrow(),node('賃金','配分・制度も測る')),'因果仮説の模式図。観測点は賃金のみであり、両国の差をAIの効果とは断定できない。')),
     7:(fig('公開写真の来歴と利用条件',table(['観点','確認する資料'],[['写真の制作元','NASAのアーカイブ'],['撮影・識別','1972/12/7、AS17-148-22727'],['再掲載の条件','NASA画像利用ガイドライン'],['個人情報の扱い','個人情報保護委員会FAQ']]),'実際の公開資産を監査する。公開されているだけでは再利用条件は確定しない。'),fig('公開用教材に残すもの',table(['項目','この写真の場合'],[['画像の説明','アポロ17号から撮影した地球'],['出典','NASA、画像ID、URL'],['個人の連絡先','教材に追加しない'],['公開先','授業の目的に必要な範囲']]),'監査記録を残す。利用ガイドラインの確認を省略しない。')),
     8:(fig('札幌の日別観測値（2025年1月）',weather_table([1,2,3,6,7,8]),'気象庁ClimatViewの日別値から6日抜粋。配布CSVは31日分。'),fig('1日＝1行、変数＝1列',table(['変数','型・単位・意味'],[['date','日付・観測日'],['mean_C','数値・°C・日平均気温'],['max_C / min_C','数値・°C・日最高／最低'],['precip_mm_original','mm・原表の記号を保存']]),'0.0 は0.5mm未満、-- は降水なし／降水現象による量なし。原資料の説明に従う。')),
     9:(fig('米国のデータ入力職求人：技能記載率',bars([(n,v,'cool' if j==0 else 'neutral') for j,(n,v) in enumerate(skills)],100,'%','全ユニーク求人中の技能言及率'),'O*NET OnLine / Lightcast、2025/7〜2026/6。4技能の抜粋。複数技能言及可。'),fig('指標から何が言えるか',table(['分かること','分からないこと'],[['Excelへの言及率25%','Excelが必須の求人の割合'],['米国の特定職種の傾向','日本の全職種の傾向'],['求人文面での言及','本人の採用確率']]),'求人の記載率と採用確率は別の指標。集計期間が変われば値も変わる。')),
-    10:(fig('ニューヨークの大気観測（1973年5月1〜10日）',table(['日','Ozone ppb','Solar.R langley','Wind mph','Temp °F'],[[str(i),*r] for i,r in enumerate(air,1)]),'R datasets::airqualityの最初の10日。NAは欠損。値を創作・補完していない。'),fig('欠損を0と置くと平均が変わる',table(['計算条件','オゾン平均 ppb'],[['観測8件の合計','185'],['NAを除外：185÷8','23.125'],['NAを0：185÷10','18.5']]),'8件の観測値と2件の欠損を元表で確認する。欠損2件を0と仮定するのは計算上の比較で、観測値ではない。')),
+    10:(fig('ニューヨークの大気観測（1973年5月1〜10日）',table(['日','Ozone ppb','Solar.R langley','Wind mph','Temp °F'],[[str(i),*r] for i,r in enumerate(air,1)]),'R datasets::airqualityの最初の10日。NAは欠損。値を創作・補完していない。'),fig('欠損をどう扱うか',table(['計算条件','分母','平均'],[['NAを除外','観測された件数','観測値の合計÷観測件数'],['NAを0と仮定','全行数','仮処理後の合計÷全行数']]),'配布データの件数と平均は自分の式で求める。欠損を0とみなすのは計算上の比較であり観測値ではない。')),
     11:(fig('平均年間賃金の比較（実データ）',bars([('日本',50183,'cool'),('米国',86977,'neutral')],100000,'ドル','OECD 2025年・PPP換算'),'差は36,794ドル。軸の下限を変えても差そのものは変わらない。'),fig('札幌の日平均気温：31日間の観測',weather_plot()+weather_table([17,20,29,30,31]),'2025年1月、気象庁。平均気温と降水量は単位が違う。降水量は積雪深ではない。')),
-    12:(fig('1973年 Berkeley大学院入試：部門別の合格率',table(['部門','男性','女性'],[[d,rate(ma,mr),rate(fa,fr)] for d,ma,mr,fa,fr in ucb]+[['全6部門',rate(1198,1493),rate(557,1278)]]),'R UCBAdmissions、実際の集計データ。女性の率が高いのは6部門中4部門だが、全体では男性の率が高い。'),fig('A・F部門だけを比べると起きる逆転',table(['部門','男性','女性'],[['A',rate(512,313),rate(89,19)],['F',rate(22,351),rate(24,317)],['A+F',rate(534,664),rate(113,336)]]),'AとFの両部門で女性の合格率が高いが、合計で逆転。構成差が要因の一つであり、個人レベルの因果関係は不明。')),
+    12:(fig('1973年 Berkeley大学院入試：合格・不合格人数',table(['部門','男性合格','男性不合格','女性合格','女性不合格'],[[str(x) for x in r] for r in ucb]),'R UCBAdmissionsの実データ。合格率は各群の合格人数÷応募人数。率と全体集計はExcelで自分で算出する。'),fig('部門別と全体の関係を調べる',table(['集計対象','男性合格率','女性合格率'],[['全6部門','（計算）','（計算）'],['A・F合計','（計算）','（計算）'],['A部門を同じ割合にする','（計算）','（計算）']]),'個人の学力、選考基準などを記録していないため、データの集計だけで原因は判断できない。')),
     13:(fig('夏目漱石『吾輩は猫である』冒頭',''.join(f'<p class="source-quote">{h(s)}</p>' for s in sentences[:5]),'青空文庫公開テキスト。ルビを除いた転記。配布CSVには8文を収録。'),fig('テキストを分類するための観測単位',table(['文番号','文字列に「猫」','文字列に「人間」'],[[str(i),str(int('猫' in s)),str(int('人間' in s))] for i,s in enumerate(sentences,1)]),'文字列の有無を機械的に数えた結果。代名詞「吾輩」等による猫への言及は別に人間とAIで判定する。')),
-    14:(fig('札幌の観測値で条件を変えて検証する',weather_plot()+weather_table([15,16,17,19,20,30]),'気象庁2025年1月の実データ。条件変更は分析上の操作であり予報ではない。'),fig('同じデータで問いを変更すると',table(['集計する条件','該当日数'],[['日平均気温 < 0°C',str(sum(float(r[0])<0 for r in weather))],['日平均気温 < −3°C',str(sum(float(r[0])<-3 for r in weather))],['日平均気温 ≥ 0°C',str(sum(float(r[0])>=0 for r in weather))]]),'31日を対象に再計算した値。閾値は課題の設定であり、安全基準ではない。'))
+    14:(fig('札幌の観測値で条件を変えて検証する',weather_plot()+weather_table([15,16,17,19,20,30]),'気象庁2025年1月の実データ。条件変更は分析上の操作であり予報ではない。'),fig('条件を変更して結果を比較する',table(['問いの例','元の列','条件変更'],[['日平均気温が基準未満の日数','B列：日平均気温（℃）','基準温度を変える'],['降水量が基準以上の日数','F列：数値化した降水量（mm）','正の基準値を変える']]),'該当日数は自分で数式を使って求める。閾値は学習上の条件であり安全基準ではない。'))
     }
     return f[i]

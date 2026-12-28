@@ -1,10 +1,14 @@
 北星学園大学・証明書発行業務の休止
 https://www.hokusei.ac.jp/news/274937/
-2026/12/21更新の通知。要約した歴史的な事例。現在の手続き案内ではない。
+2026年12月21日更新の通知の要約。年末年始の休止期間に関する案内であり、現在の手続きには使わない。
 
 北星学園大学・証明書発行業務の休止
 https://www.hokusei.ac.jp/news/274937/
-実際の制度・日時を参照して練習用メールを作成する。実際には送信しない。
+当時の日時を参照して練習用メールを作成する。実際には送信しない。
+
+北星学園大学・暫定申請方法
+https://www.hokusei.ac.jp/news/275566/
+2026年12月14日の案内。卒業生等の申請方法と連絡先。
 
 教材のGitHubファイル一覧（実資料版）
 https://github.com/aonoa68/joho-nyumon-2027/tree/a6b45f2faff17b047629684862db546ec190c4ab
@@ -35,8 +39,8 @@ https://science.nasa.gov/resource/the-blue-marble/
 1972/12/7、フレームIDも一致。
 
 NASA：Blue Marble 2002
-https://science.nasa.gov/resource/blue-marble-2002/
-Terra/MODISの4か月分の観測データを合成した公開画像。
+https://svs.gsfc.nasa.gov/hyperwall/index/data/a030000/a030600/a030614/blue_marble_modis_north_america_caption.txt.html
+陸域・沿岸海域は2001年6〜9月、雲は2日分のMODIS画像を合成。2002年は公開年。
 
 NASA：画像利用ガイドライン
 https://www.nasa.gov/nasa-brand-center/images-and-media/
@@ -128,7 +132,7 @@ https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html
 
 R vignette：24セルの元集計
 https://cran.rstudio.com/web/packages/vcdinteractive/vignettes/ucb-admissions.html
-性別・部門・合否別の人数を転記。歴史的データの男女分類による。
+性別・部門・合否別の人数を転記。性別の区分は1973年の元データの男女2分類に従う。
 
 青空文庫：夏目漱石『吾輩は猫である』
 https://www.aozora.gr.jp/cards/000148/files/789_14547.html

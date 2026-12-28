@@ -7,7 +7,9 @@ NASA AS17-148-22727 / 1972-12-07、540×540 NASA配布縮小画像。取得し�
 blue-marble-2002.jpg
 NASA Earth Observatory / Blue Marble 2002、Terra/MODIS観測合成、NASA配布600×600表示用画像。取得したJPEGを改変せず保存。
 元画像：https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/1/1-bluemarble_west-1.jpg?fit=clip&h=600&w=600
-元資料：https://science.nasa.gov/resource/blue-marble-2002/
+画像掲載ページ：https://science.nasa.gov/resource/blue-marble-2002/
+観測期間の解説：https://svs.gsfc.nasa.gov/hyperwall/index/data/a030000/a030600/a030614/blue_marble_modis_north_america_caption.txt.html
+陸域・沿岸海域は2001年6〜9月、雲は2日分のMODIS画像の合成。2002年は公開年。
 
 NASA画像利用条件：https://www.nasa.gov/nasa-brand-center/images-and-media/
 教育目的の利用。NASAの推奨・支持を示すものではない。利用条件・素材の個別条件を確認すること。

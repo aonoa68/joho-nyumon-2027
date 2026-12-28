@@ -2,7 +2,9 @@ NASA アポロ17号撮影記録
 AS17-148-22727 / 1972-12-07
 資料：https://esrs.jsc.nasa.gov/SearchPhotos/photo.pl?frame=22727&mission=AS17&roll=148
 撮影日の確認：https://science.nasa.gov/resource/the-blue-marble/
-比較画像：https://science.nasa.gov/resource/blue-marble-2002/
+比較画像の観測・作成記録：https://svs.gsfc.nasa.gov/hyperwall/index/data/a030000/a030600/a030614/blue_marble_modis_north_america_caption.txt.html
+陸域・沿岸海域は2001年6〜9月の観測、雲は2日分のMODIS画像の合成。2002年は画像の公開年。
+画像掲載ページ：https://science.nasa.gov/resource/blue-marble-2002/
 画像：https://esrs.jsc.nasa.gov/DatabaseImages/EFS/lowres/AS17/AS17-148-22727.JPG
 利用条件：https://www.nasa.gov/nasa-brand-center/images-and-media/
 出典表記：NASA
