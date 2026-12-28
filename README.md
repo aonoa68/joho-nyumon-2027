@@ -16,3 +16,7 @@ GitHub Pages は main ブランチの /docs を公開元として使用します
 
 ## 自習対応版（2026-12-29）
 全回の操作チュートリアル、実データでの練習例、課題の進め方、提出前チェックを `tutorials.py` に追加。第3回の実ファイル6点へのリンク、第9回の国内求人5件の固定要約、第1・3・9・10・13回のCSVひな形を提供。2026年度教材へのリンクは補足とし、配点と基本操作の到達目標を維持。大学認証・提出・印刷等は学内の正式案内に従う。
+
+## 初学者操作画面・別データ完成見本版
+全14回に、操作の順序・確認方法、Microsoft公式サポートの実画面（出典付き外部参照）、別の実資料で作成した完成見本を追加。Word 6点・Excel 9点・補助データを `docs/examples/` に掲載。Officeの版・表示言語により画面が異なる。見本は課題の解答ではない。
+再生成用：`make_examples.py`（Python/docx）、`make_example_workbooks.mjs`（artifact-tool）、`fix_example_combo.py`（複合グラフ）、`practice_examples.py`、`example_inputs/`。HTMLは `python3 build.py` で更新。

@@ -1,0 +1,956 @@
+{
+  "1": {
+    "title": "国立国会図書館の年末年始案内を比較",
+    "sections": [
+      [
+        "判断",
+        "期間と施設を区別し、公式通知の3か所と照合した。比較回答は教材の練習例でAI出力ではない。"
+      ],
+      [
+        "練習メール（送信なし）",
+        "件名：案内の確認（練習）。担当者様、年末年始の休館期間と郵送による貸出しの期限を確認しました。よろしくお願いいたします。署名：練習用学生。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "項目",
+          "公式通知の要約",
+          "比較回答（練習用）",
+          "一致・不一致",
+          "根拠"
+        ],
+        [
+          "休館",
+          "2026/12/28〜2027/1/4",
+          "12/28〜1/3",
+          "不一致",
+          "公式の休館期間"
+        ],
+        [
+          "東京本館・関西館の年内発送申込到着期限",
+          "2026/12/20",
+          "12/20",
+          "一致",
+          "郵送による図書館間貸出し"
+        ],
+        [
+          "子ども図書館の年内発送申込到着期限",
+          "2026/12/18",
+          "12/20",
+          "不一致",
+          "施設によって異なる"
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "国立国会図書館 2026年年末年始利用案内",
+        "https://www.ndl.go.jp/library/news/261208_01"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week01-example.xlsx"
+      ],
+      [
+        "比較用の別データ",
+        "notice-example.txt"
+      ]
+    ]
+  },
+  "2": {
+    "title": "図書館の休館案内メール",
+    "sections": [
+      [
+        "改善前",
+        "年末年始に図書館が閉まります。必要な方はお早めに。"
+      ],
+      [
+        "改善後",
+        "件名：年末年始の国立国会図書館利用について（練習）。図書館利用予定の皆様、東京本館・関西館・国際子ども図書館は2026年12月28日から2027年1月4日まで休館となります。郵送による図書館間貸出しの年内発送分は、東京本館・関西館には12月20日まで、国際子ども図書館には12月18日までに申込みが到着する必要があります。利用予定に合わせてご確認ください。署名：練習用学生。"
+      ],
+      [
+        "改善理由・操作記録",
+        "受け手が判断できる期限と施設を追加した。添付：notice-example.txt（通知要約）。Cc/Bccなし。実際の送信・宛先入力は行わない。"
+      ]
+    ],
+    "tables": [],
+    "sources": [
+      [
+        "国立国会図書館 年末年始の利用案内",
+        "https://www.ndl.go.jp/library/news/261208_01"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week02-example.docx"
+      ],
+      [
+        "添付の別データ",
+        "notice-example.txt"
+      ]
+    ]
+  },
+  "3": {
+    "title": "別の公開資料6点の整理・検索",
+    "sections": [
+      [
+        "構造",
+        "階層／資料：library、earthrise、rightsの各TXT。階層／データ：airquality、Titanic、faithfulの各CSV。名前検索には6点を同じフォルダーに置く。"
+      ],
+      [
+        "測定条件と限界",
+        "実ファイルのプログラムによる取得・読み込み時間を実測した例。学生のマウス操作の成績や時間ではなく、値をまねしない。学生は自分のストップウォッチ実測を記録。URLはWeb上の場所、保存パスは自分の端末の場所、共有範囲はアクセス権限。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "検索対象",
+          "方法",
+          "秒（プログラム操作実測）",
+          "最初の結果",
+          "パス"
+        ],
+        [
+          "practice-airquality.csv",
+          "階層",
+          2.5e-05,
+          "正",
+          "階層/データ/practice-airquality.csv"
+        ],
+        [
+          "practice-airquality.csv",
+          "名前検索",
+          0.000743,
+          "正",
+          "名前検索/practice-airquality.csv"
+        ],
+        [
+          "practice-Titanic.csv",
+          "階層",
+          2.4e-05,
+          "正",
+          "階層/データ/practice-Titanic.csv"
+        ],
+        [
+          "practice-Titanic.csv",
+          "名前検索",
+          0.000147,
+          "正",
+          "名前検索/practice-Titanic.csv"
+        ],
+        [
+          "practice-library.txt",
+          "階層",
+          2.6e-05,
+          "正",
+          "階層/資料/practice-library.txt"
+        ],
+        [
+          "practice-library.txt",
+          "名前検索",
+          0.000116,
+          "正",
+          "名前検索/practice-library.txt"
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "R datasets",
+        "https://vincentarelbundock.github.io/Rdatasets/"
+      ],
+      [
+        "国立国会図書館",
+        "https://www.ndl.go.jp/library/news/261208_01"
+      ],
+      [
+        "NASA",
+        "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+      ],
+      [
+        "国連",
+        "https://www.un.org/about-us/universal-declaration-of-human-rights"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week03-example.xlsx"
+      ],
+      [
+        "practice-airquality.csv",
+        "practice-airquality.csv"
+      ],
+      [
+        "practice-Titanic.csv",
+        "practice-Titanic.csv"
+      ],
+      [
+        "practice-faithful.csv",
+        "practice-faithful.csv"
+      ],
+      [
+        "practice-library.txt",
+        "practice-library.txt"
+      ],
+      [
+        "practice-earthrise.txt",
+        "practice-earthrise.txt"
+      ],
+      [
+        "practice-rights.txt",
+        "practice-rights.txt"
+      ]
+    ]
+  },
+  "4": {
+    "title": "世界人権宣言 第3条の翻訳比較",
+    "sections": [
+      [
+        "原文",
+        "Everyone has the right to life, liberty and security of person."
+      ],
+      [
+        "公式仮訳",
+        "すべて人は、生命、自由及び身体の安全に対する権利を有する。"
+      ],
+      [
+        "自分の訳（例）",
+        "誰もが生きること、自由であること、身体が安全であることについて権利を持つ。"
+      ],
+      [
+        "比較と判断",
+        "lifeは生命、libertyは自由、security of personは身体の安全という意味を保持する。「安全保障」だと個人の身体の安全という意味からずれる。公式仮訳は法律文として簡潔。AIは使わず別案と比較した。"
+      ]
+    ],
+    "tables": [],
+    "sources": [
+      [
+        "国連 原文",
+        "https://www.un.org/about-us/universal-declaration-of-human-rights"
+      ],
+      [
+        "外務省 仮訳",
+        "https://www.mofa.go.jp/Mofaj/Gaiko/udhr/1b_001.html"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week04-example.docx"
+      ]
+    ]
+  },
+  "5": {
+    "title": "Apollo 8の地球の出と2012年の観測合成",
+    "sections": [
+      [
+        "判定",
+        "写真の内容のみから撮影日時・合成の有無は断定できない。原記録と照合する。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "項目",
+          "Apollo 8",
+          "Suomi NPP 2012",
+          "判断根拠"
+        ],
+        [
+          "撮影・観測",
+          "1968年12月24日",
+          "2012年1月（4軌道）",
+          "NASA記録"
+        ],
+        [
+          "作成",
+          "宇宙船からの撮影",
+          "VIIRS観測の合成・球面投影",
+          "公開説明"
+        ],
+        [
+          "観察",
+          "月の地平線と地球",
+          "北米付近の陸地・雲",
+          "画面に見えるもの"
+        ],
+        [
+          "不明",
+          "撮影条件の詳細",
+          "個々の画素の観測時刻",
+          "画像のみでは不明"
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "NASA / Bill Anders Earthrise",
+        "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+      ],
+      [
+        "NASA / NOAA / GSFC / Suomi NPP / VIIRS / Norman Kuring",
+        "https://science.nasa.gov/resource/earth-by-suomi-npp/"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week05-example.docx"
+      ]
+    ]
+  },
+  "6": {
+    "title": "ドイツと韓国の平均年間賃金を比較",
+    "sections": [
+      [
+        "観察された事実",
+        "2025年平均年間賃金（PPP、2025年価格、米ドル）：ドイツ76,285、韓国61,259。ドイツ−韓国は15,026ドル、ドイツ÷韓国は1.25倍。平均であり個人の給与ではない。"
+      ],
+      [
+        "仮説と検証",
+        "仮説1：韓国のAI導入で相対生産性が上がり、賃金に配分されれば差は縮む。生産性、AI用途、実質賃金を追跡し、増産が賃金に反映されないなら説明を修正する。\n仮説2：利益配分やドイツの生産性も変わると差は縮まない。両国の労働分配率と賃金推移を観察し、韓国の相対賃金が継続して上がるなら修正する。横断面だけでは因果不明。"
+      ]
+    ],
+    "tables": [],
+    "sources": [
+      [
+        "OECD 平均年間賃金（教材の別国2行）",
+        "https://www.oecd.org/en/data/indicators/average-annual-wages.html"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week06-example.docx"
+      ]
+    ]
+  },
+  "7": {
+    "title": "公開用資料の下書き：Apollo 8の地球の出",
+    "sections": [
+      [
+        "説明",
+        "月を周回中のApollo 8から撮影された地球の出。NASA/Bill Anders、1968年12月24日。原画像を縮小表示した。公開は行わない。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "監査項目",
+          "判断",
+          "根拠"
+        ],
+        [
+          "制作元",
+          "可",
+          "NASA、作品番号AS08-14-2383"
+        ],
+        [
+          "利用条件",
+          "仮可",
+          "教育目的、NASA/Bill Andersを表示。第三者の権利・推奨の誤認を避け、公開前に原規定再確認"
+        ],
+        [
+          "公開先",
+          "保留",
+          "仮に授業内のみ、自分の保存領域。外部公開しない"
+        ],
+        [
+          "個人情報",
+          "本文なし",
+          "文書プロパティは利用端末で検査"
+        ],
+        [
+          "加工",
+          "縮小のみ",
+          "撮影内容を改変しない"
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "NASA Earthrise",
+        "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+      ],
+      [
+        "NASA利用条件",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week07-example.docx"
+      ]
+    ]
+  },
+  "8": {
+    "title": "ニューヨーク1973年6月の観測値",
+    "sections": [
+      [
+        "記録",
+        "30日の観測値、5列。欠損はNAで0ではない。6/1〜6/3の日付・気温・風速を別CSVに転記し原データ照合。これは札幌課題の入力フォームとは別の練習データ。降水量や体感は不明。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "列名",
+          "型",
+          "単位",
+          "意味"
+        ],
+        [
+          "date",
+          "日付",
+          "日",
+          "観測日"
+        ],
+        [
+          "Temp_F",
+          "数値",
+          "華氏",
+          "気温"
+        ],
+        [
+          "Wind_mph",
+          "数値",
+          "mph",
+          "風速"
+        ],
+        [
+          "Solar_R_langley",
+          "数値/NA",
+          "langley",
+          "日射"
+        ],
+        [
+          "Ozone_ppb",
+          "数値/NA",
+          "ppb",
+          "オゾン"
+        ]
+      ],
+      [
+        [
+          "date",
+          "Temp_F",
+          "Wind_mph"
+        ],
+        [
+          "1973-06-01",
+          78,
+          8.6
+        ],
+        [
+          "1973-06-02",
+          74,
+          9.7
+        ],
+        [
+          "1973-06-03",
+          67,
+          16.1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "R datasets airquality (NY 1973)",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html"
+      ],
+      [
+        "CSVの配布元",
+        "https://vincentarelbundock.github.io/Rdatasets/"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week08-example.xlsx"
+      ],
+      [
+        "別データ（6月）",
+        "weather-example.csv"
+      ],
+      [
+        "3行転記の見本",
+        "weather-example-transcribed.csv"
+      ]
+    ]
+  },
+  "9": {
+    "title": "別の国内求人3件と米国一般事務職の記載率",
+    "sections": [
+      [
+        "米国の比較",
+        "O*NET Office Clerks, General（43-9061.00）、2023/7/1〜2024/6/30の保存された集計。国内3件は2026年募集要項から選んだ例。国・職種・時期・標本が異なるので比較から日本全体の必須率は推定できない。"
+      ],
+      [
+        "分類",
+        "記載なしは不要という意味ではない。不明を優先する規則で、掲載範囲の応募資格を分類した。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "技能",
+          "割合%"
+        ],
+        [
+          "Microsoft Office",
+          22
+        ],
+        [
+          "Microsoft Excel",
+          19
+        ],
+        [
+          "Microsoft Outlook",
+          12
+        ],
+        [
+          "Microsoft Word",
+          8
+        ]
+      ],
+      [
+        [
+          "機関",
+          "Excel",
+          "生成AI",
+          "根拠"
+        ],
+        [
+          "北見工業大学",
+          "必須",
+          "記載なし",
+          "Excel等が明示。生成AIの明示なし。"
+        ],
+        [
+          "九州大学病院",
+          "必須",
+          "記載なし",
+          "応募資格としてExcelが明示。生成AIの明示なし。"
+        ],
+        [
+          "東北大学金属材料研究所",
+          "必須",
+          "記載なし",
+          "Excelが応募条件。生成AIの明示なし。"
+        ]
+      ],
+      [
+        [
+          "分類",
+          "Excel技能",
+          "生成AI技能"
+        ],
+        [
+          "必須",
+          3,
+          0
+        ],
+        [
+          "歓迎",
+          0,
+          0
+        ],
+        [
+          "不明",
+          0,
+          0
+        ],
+        [
+          "記載なし",
+          0,
+          3
+        ],
+        [
+          "合計",
+          3,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "O*NET 43-9061.00（過去集計）",
+        "https://www.onetonline.org/link/hot_tech/43-9061.00"
+      ],
+      [
+        "北見工業大学",
+        "https://www.kitami-it.ac.jp/universityoverview/saiyou/"
+      ],
+      [
+        "九州大学病院",
+        "https://www.hosp.kyushu-u.ac.jp/recruit/detail/890/"
+      ],
+      [
+        "東北大学金属材料研究所",
+        "https://www.imr.tohoku.ac.jp/ja/news/open_position/detail---id-856.html"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week09-example.xlsx"
+      ],
+      [
+        "別の求人要約CSV",
+        "jobs-example.csv"
+      ]
+    ]
+  },
+  "10": {
+    "title": "大気データの別期間・欠損処理",
+    "sections": [
+      [
+        "結果",
+        "1973年5月22〜31日の10日間。オゾンの観測値7件、合計267。観測値のみの平均38.142857 ppb、NAを0に仮置換すると26.7 ppb。差11.442857 ppb。原データを残す。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "確認項目",
+          "判断",
+          "根拠"
+        ],
+        [
+          "欠損",
+          "0置換は別条件",
+          "有効7件、全10件"
+        ],
+        [
+          "単位",
+          "華氏→摂氏",
+          "(73−32)×5/9=22.78℃（5/22）"
+        ],
+        [
+          "日付",
+          "重複なし",
+          "5/22〜5/31"
+        ],
+        [
+          "分母",
+          "観測値のみと全件",
+          "7件と10件"
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "R datasets airquality",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html"
+      ],
+      [
+        "CSV配布元",
+        "https://vincentarelbundock.github.io/Rdatasets/"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week10-example.xlsx"
+      ],
+      [
+        "別データ5月22〜31日",
+        "airquality-example.csv"
+      ]
+    ]
+  },
+  "11": {
+    "title": "車の燃費比較とニューヨークの気温・風速",
+    "sections": [
+      [
+        "棒グラフ",
+        "Mazda RX4は21.0 mpg、Datsun 710は22.8 mpg。0からの軸では比1.086、20からの軸では表示区間1.0対2.8（2.8倍）。同じ値でも印象が変わる。"
+      ],
+      [
+        "複合グラフ",
+        "1973/6/1〜10の気温°Fと風速mph。左軸は気温、右軸は風速。単位が異なるので値の直接比較はしない。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "車種",
+          "燃費（mpg）"
+        ],
+        [
+          "Mazda RX4",
+          21.0
+        ],
+        [
+          "Datsun 710",
+          22.8
+        ]
+      ],
+      [
+        [
+          "観測日",
+          "気温°F",
+          "風速mph"
+        ],
+        [
+          "1973-06-01",
+          78,
+          8.6
+        ],
+        [
+          "1973-06-02",
+          74,
+          9.7
+        ],
+        [
+          "1973-06-03",
+          67,
+          16.1
+        ],
+        [
+          "1973-06-04",
+          84,
+          9.2
+        ],
+        [
+          "1973-06-05",
+          85,
+          8.6
+        ],
+        [
+          "1973-06-06",
+          79,
+          14.3
+        ],
+        [
+          "1973-06-07",
+          82,
+          9.7
+        ],
+        [
+          "1973-06-08",
+          87,
+          6.9
+        ],
+        [
+          "1973-06-09",
+          90,
+          13.8
+        ],
+        [
+          "1973-06-10",
+          87,
+          11.5
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "R datasets mtcars",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"
+      ],
+      [
+        "R datasets airquality",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week11-example.xlsx"
+      ],
+      [
+        "燃費の別データ",
+        "cars-example.csv"
+      ],
+      [
+        "気象図用の別データ",
+        "weather-chart-example.csv"
+      ]
+    ]
+  },
+  "12": {
+    "title": "Titanicの公開集計：船室区分別の生存率",
+    "sections": [
+      [
+        "集計",
+        "行＝Class、列＝Sex→Survived、値＝Freqの合計。Ageは集約する。生存者数÷全人数で計算。"
+      ],
+      [
+        "構成比の変更",
+        "1等・3等の生存率を固定し、両性の構成比を50:50、25:75にそろえる。今回は逆転が起きることを前提としない。観察された集計と仮定を区別する。集計から原因は断定できない。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "船室区分",
+          "男性生存率%",
+          "女性生存率%"
+        ],
+        [
+          "1st",
+          34.4,
+          97.2
+        ],
+        [
+          "2nd",
+          14.0,
+          87.7
+        ],
+        [
+          "3rd",
+          17.3,
+          45.9
+        ],
+        [
+          "Crew",
+          22.3,
+          87.0
+        ],
+        [
+          "全体",
+          21.2,
+          73.2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "R datasets Titanic",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html"
+      ],
+      [
+        "CSV配布元",
+        "https://vincentarelbundock.github.io/Rdatasets/"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week12-example.xlsx"
+      ],
+      [
+        "別の集計データ",
+        "titanic-example.csv"
+      ]
+    ]
+  },
+  "13": {
+    "title": "坊っちゃんの冒頭の複数ラベル分類（抜粋3文）",
+    "sections": [
+      [
+        "判定ルール",
+        "文脈型は省略された語り手も含む。語り手3文、他の人物2文、場所2文。文字列型は「おれ」「同級生」「二階」の有無を数えると0・1・2文。違いは意味と文字列の操作的定義が異なるため。"
+      ],
+      [
+        "変更テスト",
+        "第1文の語り手を1→0と仮変更すると語り手3→2文、100→66.7%。元に戻す。分母の絶対参照$K$2は3文を固定。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "分類",
+          "文脈型の件数",
+          "文字列型の件数"
+        ],
+        [
+          "語り手",
+          3,
+          0
+        ],
+        [
+          "他の人物",
+          2,
+          1
+        ],
+        [
+          "場所",
+          2,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "青空文庫 夏目漱石『坊っちゃん』（ルビ除去、抜粋）",
+        "https://www.aozora.gr.jp/cards/000148/files/752_14964.html"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week13-example.xlsx"
+      ],
+      [
+        "原文の別データ",
+        "botchan-example.csv"
+      ]
+    ]
+  },
+  "14": {
+    "title": "間欠泉の次の噴出までの待ち時間",
+    "sections": [
+      [
+        "問い・データ",
+        "Old Faithful（R datasets faithful）の先頭20観測を使い、次の噴出までの待ち時間が65分未満の日数ではなく観測回数を数える。"
+      ],
+      [
+        "方法と結果",
+        "待ち時間C2:C21を固定し、閾値を65分から75分に変更した。65分未満9回、75分未満10回。1回増えた。=COUNTIF(原データ!$C$2:$C$21,\"<\"&A2) をコピーした。"
+      ],
+      [
+        "限界・確認",
+        "20観測の抜粋であり将来の待ち時間を予測しない。境界と単位を固定し、元データを手で数えて照合した。AI利用の有無：この例は教材作成者の計算例であり学生のAI使用記録ではない。"
+      ]
+    ],
+    "tables": [
+      [
+        [
+          "閾値（未満）",
+          "該当回数"
+        ],
+        [
+          65,
+          9
+        ],
+        [
+          75,
+          10
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "R datasets faithful",
+        "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html"
+      ],
+      [
+        "CSV配布元",
+        "https://vincentarelbundock.github.io/Rdatasets/"
+      ]
+    ],
+    "files": [
+      [
+        "完成見本",
+        "week14-example.docx"
+      ],
+      [
+        "完成見本の計算ブック",
+        "week14-example.xlsx"
+      ],
+      [
+        "別の観測データ",
+        "faithful-example.csv"
+      ]
+    ]
+  }
+}
