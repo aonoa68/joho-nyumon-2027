@@ -54,7 +54,7 @@ if(readingForm){
  $("export-reading").addEventListener("click",()=>{
   if(rows.length!==3)return;const quote=v=>'"'+String(v).replaceAll('"','""')+'"';
   const csv="\ufeff"+[["date","mean_C","precip_mm_original"],...rows].map(r=>r.map(quote).join(",")).join("\r\n");
-  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="sapporo-transcribed.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);exported=true;feedback("CSVのダウンロードを開始しました。保存先を確認し、開き直して3行を原表と照合してください。")
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="sapporo-transcribed.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);exported=true;feedback("CSVのダウンロードを開始しました。保存先を確認し、メモ帳で開いて3行を原表と照合してください。ExcelでCSVを上書き保存しないでください。")
  });
  window.addEventListener("beforeunload",e=>{if(!storageOK&&rows.length&&!exported){e.preventDefault();e.returnValue=""}});
  persist();render();
