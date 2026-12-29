@@ -5,8 +5,8 @@ import json
 D=Path('docs')
 # Microsoft-hosted, unmodified screenshots from the cited official support articles.
 SCREEN={
-'folders':('https://support.microsoft.com/en-us/windows/media/file-explorer-known-folders-png.png','https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows','Windows 11：エクスプローラーの既知のフォルダー','左の Documents（ドキュメント）、Downloads（ダウンロード）を探す。'),
-'context':('https://support.microsoft.com/en-us/windows/media/file-explorer-context-menu-png.png','https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows','Windows 11：ファイルの右クリックメニュー','Copy（コピー）、Paste（貼り付け）、Rename（名前の変更）の位置を確認。'),
+'folders':('https://support.microsoft.com/ja-jp/windows/media/file-explorer-known-folders-png.png','https://support.microsoft.com/ja-jp/windows/experience/fileexplorer/file-explorer-in-windows','Windows 11：エクスプローラーの既知のフォルダー','この画面例は英語表示のままです。左の Documents（ドキュメント）、Downloads（ダウンロード）を探す。'),
+'context':('https://support.microsoft.com/ja-jp/windows/media/file-explorer-context-menu-png.png','https://support.microsoft.com/ja-jp/windows/experience/fileexplorer/file-explorer-in-windows','Windows 11：ファイルの右クリックメニュー','上段のアイコンが切り取り・コピー・貼り付け・名前の変更・共有・削除。第8回で使う「プログラムから開く」の位置も確認。'),
 'extension':('https://support.microsoft.com/ja-jp/windows/media/file-name-extensions-png.png','https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows','Windows：拡張子の表示設定','表示→表示→ファイル名拡張子をオンにする。'),
 'word':('https://support.microsoft.com/ja-jp/word/media/word2016ui.png','https://support.microsoft.com/ja-jp/word/word-for-new-users','Word 2016：文書編集画面（公式例）','上部のタブ・リボンと、本文を入力する白い領域を見分ける。'),
 'table':('https://support.microsoft.com/ja-jp/word/media/wd-genericscreen-inserttablegrid.png','https://support.microsoft.com/ja-jp/word/training/insert-a-table','Word：表を挿入するグリッド','必要な列数・行数までマウスを動かしてクリックする。'),
@@ -46,9 +46,9 @@ EXTRA={
 11:[('同じデータからグラフ2枚','対象A1:B3を選ぶ（A1を押したままB3へドラッグ）→挿入→縦棒→集合縦棒。グラフ枠をクリックしてCtrl＋C、空きセル選択→Ctrl＋V。2枚目の縦軸の数字を右クリック→軸の書式設定→軸のオプション→境界値。上下限を指定し、切断とわかるタイトルにする。'),
 ('複合グラフを作る','H1:J32のように3列を隣接させ、列見出しを含めて選択。コピー時はホーム→貼り付けの▼→値（123）。H列の日付は値貼り付けの後に表示形式を日付へ設定する。日付が系列になる場合はデータの選択で日付を系列から削除し、横軸ラベルをH2:H32に指定する。挿入→組み合わせグラフ→ユーザー設定。気温=折れ線、降水量=集合縦棒。降水量の第2軸ボックスにチェック。左右の℃・mmと凡例を必ず確認。日付ラベルが折れ線と重なる場合は、日付の横軸の書式設定→ラベル→ラベルの位置を「下端／左端」（版によって「低」）に設定する。操作画面と違う時は公式説明のWindowsタブを参照。')],
 12:[('フィールドの配置','CSVのA1:D25を選び挿入→ピボットテーブル→新規ワークシート。右側にフィールド名が表示されなければピボットテーブルの中をクリック。departmentを行、genderを列、outcomeを列のgenderの下、countを値へドラッグ。値の項目横の▼→値フィールドの設定→合計→OK。総計を見て24行の個数ではなく人数になったか確認。'),
-('計算表のエラーを避ける','A1:G1に見出し、A2:A7に部門。ピボットの列順を必ず読んで人数を転記し、F/Gは元の率を打ち直さず数式を入れる。F2:G2からF7:G7にコピー、8・9行は人数を合計してから率を計算。J1=共通A部門割合、J2=0.5、K1=男性率、L1=女性率、K2/L2に指定式。J2を変える前後を別表に記録。')],
+('計算表のエラーを避ける','A1:G1に見出し、A2:A4にA・B・Fの3部門（ピボットは6部門のまま）。ピボットの列順を必ず読んで人数を転記し、F/Gは元の率を打ち直さず数式を入れる。F2:G2からF4:G4にコピー。5行目の全6部門はピボットの総計から転記（3部門の合計ではない）、6行目のA・F合計は人数を足してから率を計算。J1=共通A部門割合、J2=0.5、K1=男性率、L1=女性率、K2/L2に指定式。25%・75%は任意。')],
 13:[('分類のルールを明文化','省略された主語や代名詞を文脈から含めるか、文字が現れる場合だけとするかを事前に記録。意味が保留でも0/1の暫定値を入れ、I列に理由を書く。機械的文字列判定の分類とは混同しない。'),
-('集計の位置','K1=文数、K2=COUNTAの式。L1=件数、M1=比率。N列に「自分 猫・人間・場所」「比較 猫・人間・場所」6行のラベル。L2:L7はC〜HのCOUNTIF、M2:M7は件数÷$K$2。Ctrl＋Zまたは元の値を再入力して変更テストを戻す。')],
+('集計の位置','K1=文数、L1=件数、M1=比率、N列の6行のラベルはひな形に入っている。K2にCOUNTAの式、L2:L7はC〜HのCOUNTIF、M2:M7は件数÷$K$2を自分で入れる。Ctrl＋Zまたは元の値を再入力して変更テストを戻す。')],
 14:[('迷ったら条件比較を選ぶ','問い＝「今回のデータで指定した条件に該当する日数はいくつか」。原データシートと分析シートを作成。同じ変数で閾値を2種類選び、結果と差分、式を記録。降水量は原表E列を数値化したF列で集計する。分析のC列は条件文字列、D列は該当日数とし、C1:D3からグラフを作る。グラフをクリック→Ctrl＋C→WordでCtrl＋V。グラフの下にデータ名・期間・単位。WordとExcelを両方開き直し、保存先を確認。')]
 }
 def screens(keys,anchor=False):

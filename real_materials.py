@@ -91,7 +91,7 @@ def write_data():
         (d/name).unlink(missing_ok=True)
     def put(name,header,rows):
         with (d/name).open('w',encoding='utf-8-sig',newline='') as f:
-            w=csv.writer(f);w.writerow(header);w.writerows(rows)
+            w=csv.writer(f,lineterminator='\n');w.writerow(header);w.writerows(rows)
     put('sapporo-weather.csv',['date','mean_C','max_C','min_C','precip_mm_original'],[[f'2025-01-{i:02}',*r] for i,r in enumerate(weather,1)])
     put('oecd-wages.csv',['country','year','annual_wage_USD_PPP_2025'],[[n,2025,v] for n,v in wages])
     put('onet-skills.csv',['occupation','period_start','period_end','skill','percent_of_unique_postings'],[['Data Entry Keyers','2025-07-01','2026-06-30',n,v] for n,v in skills])

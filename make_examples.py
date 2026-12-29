@@ -27,7 +27,7 @@ S={}; W={}
 def E(i,title,sections,tables,sources,files):
  S[str(i)]={'title':title,'sections':sections,'tables':tables,'sources':sources,'files':files}
 def csvwrite(name,rows):
- with (D/name).open('w',encoding='utf-8-sig',newline='') as f: csv.writer(f).writerows(rows)
+ with (D/name).open('w',encoding='utf-8-sig',newline='') as f: csv.writer(f,lineterminator='\n').writerows(rows)
 def read(n):return list(csv.DictReader((P/(n+'.csv')).open(encoding='utf-8-sig')))
 def num(v):
  try:return float(v) if '.' in v else int(v)

@@ -1,0 +1,17 @@
+# 配布データは改行コードをLFに固定する。
+# csv.writer の既定は CRLF なので、生成のたびに git に差分が出て
+# 本当のデータ修正が紛れる。生成側（lineterminator='\n'）と両方で揃える。
+*.csv text eol=lf
+*.txt text eol=lf
+*.py  text eol=lf
+*.md  text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js  text eol=lf
+*.json text eol=lf
+
+# Office文書・画像はバイナリとして扱う（改行変換をさせない）。
+*.xlsx binary
+*.docx binary
+*.jpg binary
+*.png binary

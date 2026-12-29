@@ -27,8 +27,8 @@ NEW_SCREENS={'saveas': ('https://support.microsoft.com/ja-jp/excel/media/o15-xl-
            'https://support.microsoft.com/ja-jp/excel/add-or-change-data-types-power-query',
            '列見出しの左側にあるデータ型アイコンの例',
            '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
- 'csvsample': ('https://support.microsoft.com/en-us/excel/media/excel-pq-csv.png',
-               'https://support.microsoft.com/en-us/excel/import-data-from-data-sources-power-query',
+ 'csvsample': ('https://support.microsoft.com/ja-jp/excel/media/excel-pq-csv.png',
+               'https://support.microsoft.com/ja-jp/excel/import-data-from-data-sources-power-query',
                'CSVの見本（取り込みダイアログではない）',
                '1行目は見出し、区切り文字で列が分かれています。'),
  'axisselect': ('https://support.microsoft.com/ja-jp/office/media/2d0a24e0-0879-4b04-8a2e-6fb5eadc8512.png',
@@ -59,13 +59,13 @@ NEW_SCREENS={'saveas': ('https://support.microsoft.com/ja-jp/excel/media/o15-xl-
                    'https://support.microsoft.com/ja-jp/excel/insert-a-chart-from-an-excel-spreadsheet-into-word',
                    'Word 文書に貼り付けた Excel のグラフと 4 つのレイアウト ボタンの画像',
                    '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
- 'quickaccess': ('https://support.microsoft.com/en-us/windows/media/quick-access-option-in-file-explorer.png',
-                 'https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows',
-                 'Shows File Explorer, with the right-click menu open for a file. Pin to Quick access is highlighted in the menu.',
+ 'quickaccess': ('https://support.microsoft.com/ja-jp/windows/media/quick-access-option-in-file-explorer.png',
+                 'https://support.microsoft.com/ja-jp/windows/experience/fileexplorer/file-explorer-in-windows',
+                 'エクスプローラーでファイルを右クリックしたメニュー。「クイック アクセスにピン留めする」が強調されている。',
                  '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
- 'taskbar': ('https://support.microsoft.com/en-us/windows/media/find-your-files-taskbar-520-png.png',
-             'https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows',
-             'Shows File Explorer icon in the taskbar',
+ 'taskbar': ('https://support.microsoft.com/ja-jp/windows/media/find-your-files-taskbar-520-png.png',
+             'https://support.microsoft.com/ja-jp/windows/experience/fileexplorer/file-explorer-in-windows',
+             'タスクバーに並ぶエクスプローラーのアイコン',
              '公式資料の画面例。課題とは異なるデータ・版の場合があります。'),
  'pivotresult': ('https://support.microsoft.com/ja-jp/excel/media/pivot-table-003.png',
                  'https://support.microsoft.com/ja-jp/excel/get-started/create-a-pivottable-to-analyze-worksheet-data',
@@ -99,7 +99,7 @@ ROUTES={
 ("保存したCSVをメモ帳で確認","エクスプローラーでsapporo-transcribed.csvを右クリック→プログラムから開く→メモ帳（Macはテキストエディット）。","見出しと3日分の行、0.0や--が元表記どおり。Excelで直接開くと数値型のため0.0が0と表示されることがある。Excelで上書き保存しない。",["context"]),
 ("元の5列をExcelへ","データ→テキストまたはCSVから→sapporo-weather.csv→UTF-8・コンマを選択（(1)等が付いたら保存済みの同じ教材を使う）。型の検出をしない設定があれば選ぶ。データの変換を押す。","プレビューは5列。3日分CSVではなく31日分CSVを開いている。",[]),
 ("原表表記を守る","Power Queryの適用したステップに自動の「変更された型」があれば削除し、Aを日付、B～Dを10進数、Eをテキストに設定する。列見出しの左側の型アイコンを使う。ホーム→閉じて読み込む。","Eの0.0と--が元のまま。B～Dは数値。A〜E、見出し込み32行。",["types"]),
-("辞書と保存","シート名を原データにし、＋からデータ辞書を追加する。第1回と同様にExcelブックで保存。CSVも別々に保持する。","xlsxを開き直すと2シートあり、フォームCSVは3行＋見出し。共用端末ではフォームの全消去も実施。",["filename"])
+("辞書と保存","シート名を原データにし、＋からデータ辞書を追加する。data-dictionary-template.csvのA1:D6を貼り付け、型・単位・意味を自分で書く。第1回と同様にExcelブックで保存。CSVも別々に保持する。","xlsxを開き直すと2シートあり、フォームCSVは3行＋見出し。共用端末ではフォームの全消去も実施。",["filename"])
 ],
 11:[
 ("縦棒グラフを作る","比較用シートでA1:B3を選択→挿入→縦棒→集合縦棒。軸をクリックし、右クリック→軸の書式設定。","値の縦軸が選択され、右側に境界値が表示される。",["axisselect","axisbounds"]),
@@ -112,7 +112,7 @@ ROUTES={
 ("データ範囲","A1:D25を選択し、挿入→ピボットテーブル→新しいワークシート→OK。","4つのフィールド名と空の集計枠が表示される。",["pivotstart"]),
 ("フィールドを配置","department→行、gender→列、outcome→列のgenderの下、count→値へドラッグ。","行は6部門、列は性別×合否。",["pivotfields","pivotresult"]),
 ("値は合計","値のcount横の▼→値フィールドの設定→合計→OK。別の空セルで元のD2:D25をSUMしてピボット総計と照合する。","値フィールドに合計が表示され、人数の総計が一致。個数24とは異なる。",["pivotvalue"]),
-("列順を確認して転記","計算表は男性合格・男性不合格・女性合格・女性不合格の順と指定。ピボットでは女性が先の場合があるので位置でなく見出しで確認。F/Gの計算、全体の人数、共通構成比を本文どおり計算。","各部門の4人数合計、全体総計、分母を確認。スライダーでは両性の構成比を同じ値にして照合。",[])
+("列順を確認して転記","計算表は男性合格・男性不合格・女性合格・女性不合格の順と指定。ピボットでは女性が先の場合があるので位置でなく見出しで確認。手で転記するのはA・B・Fの3部門と、ピボットの総計から取る全6部門の行。F/Gの計算と共通構成比は本文どおり。","3部門の4人数、全6部門の総計、A・F合計、分母を確認。3部門を足しても全6部門にはならない。スライダーでは両性の構成比を同じ値にして照合。",[])
 ],
 14:[
 ("Excelで条件変更","原データと分析を別シートにする。A2・A3へ閾値、B2・B3へ該当日数の式。降水量なら原データF列を作って数値で集計する。C2・C3に条件ラベル文字列、D2・D3に該当日数への参照を作り、C1:D3を選んで集合縦棒グラフ。","式を選ぶと数式バーに条件セルが表示される。条件変更前後の結果を保存。棒は2本だけで横軸は条件文字列。",["formula","result"]),
