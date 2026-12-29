@@ -23,7 +23,7 @@ KEY = {
 ROUTE={
 1: ('通知を読む','6列の比較表','元資料と照合','Excel提出＋メール送信'),
 2: ('通知を読む','案内の下書き','期限・行動を改善','改善前後＋理由'),
-3: ('6ファイルを保存','2通りの整理','3件×2方式を測定','構造＋検索記録'),
+3: ('6ファイルを保存','2通りの整理','3件×2方式を測定','Excel 1冊で提出'),
 4: ('原文・仮訳を読む','自分と比較用の訳','3語の意味を比較','Word 1ページ'),
 5: ('NASAの2画像','Wordに並べる','来歴を表で比較','Word＋出典'),
 6: ('OECD統計','差額・倍率を計算','相反する2仮説','Word 2ページ'),
@@ -31,17 +31,17 @@ ROUTE={
 8: ('3日分を転記','CSVを保存・確認','31日分をExcelへ','Excel＋辞書＋CSV'),
 9: ('5件の求人資料','2技能を分類','分類件数を集計','Excel＋説明'),
 10: ('大気観測10日分','欠損の処理を比較','平均・摂氏を計算','Excel＋監査表'),
-11: ('賃金・気象データ','縦棒を2枚作る','第2軸の複合グラフ','Excel＋説明'),
-12: ('入試人数データ','ピボットで人数集計','率・50:50を計算','Excel＋因果の説明'),
+11: ('元データとブックを準備','縦棒を2枚作る','複合グラフ用の表を作る','Excel保存＋説明'),
+12: ('入試人数データ','ピボットで人数集計','部門別の合格率','Excel＋因果の説明'),
 13: ('漱石の原文8文','自分と比較用分類','関数で件数・割合','Excel＋変更テスト'),
-14: ('公開データと問い','表・数式・グラフ','条件を変え再計算','Excel・Word提出＋実技確認')
+14: ('問い・元データを準備','分析対象を選ぶ','条件変更・グラフ更新','Excel・Word提出')
 }
 # Each task card links to its own material, worked step, official screenshot, or submission check.
 # An optional second link exposes a related operation without adding a new prose section.
 TARGETS={
-1: [('downloads','first-setup','Officeの準備'),('tutorial-step-3','operation-step-2','取り込み画面'),('comparison-answers','tutorial-step-4','比較表の入力'),('mail-format','submission-check','提出前確認')],
+1: [('downloads','first-setup','Officeの準備'),('tutorial-step-3','operation-step-2','Excelの画面'),('comparison-answers','tutorial-step-4','比較表の入力'),('mail-format','submission-check','提出前確認')],
 2: [('downloads',),('tutorial-step-2','operation-step-1','メール操作'),('tutorial-step-4','task-example','比較用の文'),('tutorial-step-5','operation-step-2','添付の画面')],
-3: [('downloads','operation-step-1','フォルダー画面'),('tutorial-step-3','operation-step-2','コピー・命名'),('operation-step-3','tutorial-step-4','検索・計時の詳細'),('submission-check','finished-example','記録の見本')],
+3: [('downloads','operation-step-1','フォルダー画面'),('tutorial-step-3','operation-step-2','コピー・命名'),('operation-step-3','tutorial-step-4','検索・計時の詳細'),('task-step-2','finished-example','完成見本','submission-check','提出前確認')],
 4: [('downloads',),('tutorial-step-3','task-example','比較用の訳'),('tutorial-step-4','screen-table','表の操作画面'),('tutorial-step-5','submission-check','提出前確認')],
 5: [('materials','downloads','来歴の資料'),('tutorial-step-2','screen-picture','画像の操作画面'),('tutorial-step-4','task-example','比較表の形'),('tutorial-step-5','submission-check','提出前確認')],
 6: [('downloads',),('tutorial-step-2','task-example','計算の例'),('tutorial-step-4','tutorial-step-3','Wordの構成'),('tutorial-step-5','finished-example','2ページの見本')],
@@ -49,16 +49,19 @@ TARGETS={
 8: [('weather-exercise','downloads','31日分の元データ'),('operation-step-2','tutorial-step-2','CSV確認の詳細'),('operation-step-3','operation-step-4','列の型を指定'),('tutorial-step-4','submission-check','提出前確認')],
 9: [('downloads','task-example','求人5件の資料'),('tutorial-step-3','tutorial-step-2','判断の根拠'),('tutorial-step-5','screen-formula','Excelの操作画面'),('submission-check','finished-example','提出見本')],
 10: [('downloads',),('tutorial-step-2','tutorial-step-3','加工用の式'),('tutorial-step-4','screen-formula','数式の操作画面'),('task-example','submission-check','提出前確認')],
-11: [('downloads','tutorial-step-1','元データの準備'),('operation-step-1','operation-step-2','軸の上下限'),('operation-step-4','operation-step-3','複合グラフ用データ'),('task-step-3','operation-step-5','日付ラベルの調整')],
-12: [('downloads',),('operation-step-1','operation-step-2','フィールドの画面'),('tutorial-step-3','tutorial-step-5','50:50の式'),('task-step-3','submission-check','提出前確認')],
+11: [('tutorial-step-1','downloads','賃金・気象データ'),('operation-step-1','operation-step-2','→ 軸の上下限'),('operation-step-3','operation-step-4','→ 第2軸の複合グラフ','operation-step-5','→ 日付ラベルを調整'),('task-step-3','submission-check','提出前確認')],
+12: [('downloads','tutorial-step-1','24行を確認'),('operation-step-1','operation-step-2','→ フィールドを配置','operation-step-3','→ 値を合計に設定'),('tutorial-step-3','tutorial-step-4','→ 全体・A/F合計','tutorial-step-5','→ 50:50と条件変更'),('task-step-3','submission-check','提出前確認')],
 13: [('downloads',),('tutorial-step-2','tutorial-step-3','比較用の式'),('tutorial-step-4','screen-formula','数式の操作画面'),('tutorial-step-5','submission-check','提出前確認')],
-14: [('downloads','tutorial-step-1','問いを選ぶ'),('operation-step-1','tutorial-step-2','気温の式'),('tutorial-step-4','tutorial-step-3','降水量の式'),('operation-step-2','assignment','提出する2ファイル')]
+14: [('tutorial-step-1','downloads','公開データ'),('tutorial-step-2','tutorial-step-3','降水量の式'),('tutorial-step-4','operation-step-1','グラフの操作画面'),('operation-step-2','operation-step-3','→ 2ファイル保存','submission-check','提出前確認')]
 }
 def route(i):
     rows=[]
-    for label,target in zip(ROUTE[i],TARGETS[i]):
+    for n,(label,target) in enumerate(zip(ROUTE[i],TARGETS[i]),1):
         main,*extra=target
-        tail=f'<a class="route-extra" href="#{extra[0]}">{h(extra[1])}</a>' if extra else ''
+        if i==14 and n==2:
+            rows.append('<li><strong>分析対象を選ぶ</strong><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem"><a class="route-main" style="border:1px solid #cadae0;padding:.4rem;border-radius:4px;text-align:center" href="#tutorial-step-2">気温</a><a class="route-main" style="border:1px solid #cadae0;padding:.4rem;border-radius:4px;text-align:center" href="#tutorial-step-3">降水量</a></div><a class="route-extra" href="#tutorial-step-7">その他のテーマ</a></li>')
+            continue
+        tail=''.join(f'<a class="route-extra" href="#{extra[j]}">{h(extra[j+1])}</a>' for j in range(0,len(extra),2))
         rows.append(f'<li><a class="route-main" href="#{main}">{h(label)}</a>{tail}</li>')
     return '<ol class="visual-route" aria-label="課題の流れ">'+''.join(rows)+'</ol>'
 
