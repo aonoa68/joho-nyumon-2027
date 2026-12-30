@@ -33,7 +33,18 @@ def write_report_template(p):
     for hd in REPORT_HEADINGS:
         doc.add_heading(hd,level=1)
         doc.add_paragraph('')
-    doc.save(p/'report-template.docx')
+    # python-docx は ZIP の各エントリに「現在時刻」を書くため、中身が同じでも
+    # ビルドのたびに byte が変わる（CSV の改行コードと同じ churn）。
+    # 日時を 1980-01-01 に固定して決定的に書き出す。
+    import io,zipfile
+    buf=io.BytesIO(); doc.save(buf); buf.seek(0)
+    src=zipfile.ZipFile(buf)
+    with zipfile.ZipFile(p/'report-template.docx','w',zipfile.ZIP_DEFLATED) as z:
+        for info in src.infolist():
+            zi=zipfile.ZipInfo(info.filename,date_time=(1980,1,1,0,0,0))
+            zi.compress_type=zipfile.ZIP_DEFLATED
+            zi.external_attr=info.external_attr
+            z.writestr(zi,src.read(info.filename))
 
 def write_tutorial_files():
     p=Path('docs/data');p.mkdir(exist_ok=True)
@@ -160,7 +171,7 @@ sample("練習例：全訳ではなく一語を比較",fmt(["原文","候補","�
 ["原文と公式仮訳、比較の訳者が区別されている","自分の訳と候補の違いを説明した","Wordに見出し・段落・出典がある","1ページの.docxを開き直せる"]),
 5:box(5,link("アポロ17号写真",PHOTO)+"、"+link("2002年公開の観測合成画像（NASA）",NASA_COMPOSITE)+"、"+link("教材内の縮小済み画像","assets/nasa/blue-marble-2002.jpg")+"、"+WORD,
 "画像に写るものと、撮影記録の記述に基づいて初めて知ることを区別します。衛星観測合成は生成AI画像とは異なる作成過程です。",
-["第5回の図の下にある「教材内の画像（JPG）を保存」を2つ押す。ダウンロードフォルダーに2画像があるか確認。NASAの原ページが開けない場合も同じ公式画像の教材内コピーを使用できる。JPG形式を保持。",
+["このページの図の下にある「教材内の画像（JPG）を保存」を2つ押す。ダウンロードフォルダーに2画像があるか確認。NASAの原ページが開けない場合も同じ公式画像の教材内コピーを使用できる。JPG形式を保持。",
  "Wordの白紙文書→挿入→画像→このデバイスから、保存した写真を選ぶ。画像をクリックし四隅のハンドルをドラッグしてサイズを調整。縦横比を崩さない。画像のレイアウトオプションで「行内」または「四角形」を指定する。",
  "挿入→図形で注目領域に四角を置く場合は画像自体を加工せず、原因となる情報を隠さない。コピー・削除・位置変更を確認。",
  "挿入→表→4列5行を選択。1行目は「項目・写真・合成画像・判断根拠」、2〜5行目は観察・撮影／観測期間・作成方法・判断できない点。表レイアウトで行の追加・列の幅調整・セル結合／分割、表デザインで薄い見出し色を設定。",
