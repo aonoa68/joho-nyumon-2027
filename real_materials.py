@@ -27,7 +27,7 @@ PPC='https://www.ppc.go.jp/personalinfo/faq/kojin/'
 OECD='https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bds%5D=DisseminateFinalDMZ&df%5Bid%5D=DSD_EARNINGS%40AV_AN_WAGE&df%5Bvs%5D=1.0&dq=..USD_PPP..Q..&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false&vw=tb'
 USA='https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bds%5D=DisseminateFinalDMZ&df%5Bid%5D=DSD_EARNINGS%40AV_AN_WAGE&df%5Bvs%5D=1.0&dq=AUS%2BUSA..USD_PPP....&ly%5Brw%5D=REF_AREA&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false&vw=tb'
 OECD_DEF='https://www.oecd.org/en/data/indicators/average-annual-wages.html'
-JMA='https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=31&e=0&k=0&m=1&n=47412&r=1&s=6&y=2025'
+JMA='https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=14&block_no=47412&year=2025&month=1&day=&view='
 JMA_USE='https://www.jma.go.jp/jma/kishou/info/coment.html'
 ONET='https://www.onetonline.org/link/hot_tech/43-9021.00'
 AIR='https://www.stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/airquality.html'
@@ -35,9 +35,11 @@ AIR_ROWS='https://stat133.berkeley.edu/spring-2024/slides/stat133-01-objs4-data-
 UCB='https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html'
 UCB_ROWS='https://cran.rstudio.com/web/packages/vcdinteractive/vignettes/ucb-admissions.html'
 CAT='https://www.aozora.gr.jp/cards/000148/files/789_14547.html'
+NDL='https://www.ndl.go.jp/library/news/261208_01'
+MTCARS='https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html'
 weather=[line.split(',') for line in '''-2.4,1.4,-4.6,3.5
 -3.5,-0.1,-6.7,0.0
--4.7,-1.7,-7.6,2.5
+-4.7,-1.7,-7.6,3.5
 -4.2,-2.0,-7.2,0.0
 -3.6,-1.5,-6.4,0.5
 0.2,3.2,-3.4,4.5
@@ -45,10 +47,10 @@ weather=[line.split(',') for line in '''-2.4,1.4,-4.6,3.5
 -1.9,0.3,-3.5,2.5
 -2.6,-0.1,-3.8,0.5
 -1.6,1.8,-4.6,0.0
--1.6,0.0,-3.6,0.5
+-1.6,0.0,-3.6,1.0
 -1.3,1.5,-3.8,0.0
 -1.1,1.7,-3.8,0.5
--0.1,4.3,-3.0,0.0
+-0.1,4.3,-3.0,0.5
 -4.3,-2.4,-6.0,0.0
 -4.3,-2.4,-7.1,0.0
 -4.8,-3.2,-5.9,5.5
@@ -58,14 +60,14 @@ weather=[line.split(',') for line in '''-2.4,1.4,-4.6,3.5
 -0.4,1.6,-2.5,0.0
 1.3,5.1,-2.3,0.0
 2.0,4.0,0.3,0.0
-1.5,2.8,0.5,3.0
+1.5,2.8,0.5,2.5
 2.3,4.6,0.1,0.5
 0.3,3.6,-2.7,--
 -0.3,4.0,-4.3,--
 0.3,3.3,-2.6,0.0
 -0.2,2.1,-2.6,11.5
 -0.4,2.4,-1.7,18.5
--0.7,1.8,-1.9,9.0'''.splitlines()]
+-0.7,1.8,-1.9,9.5'''.splitlines()]
 wages=[('日本',50183),('韓国',61259),('ドイツ',76285),('米国',86977)]
 skills=[('Microsoft Excel',25),('Microsoft Office software',18),('Microsoft Outlook',10),('Microsoft Word',5)]
 air=[line.split(',') for line in '''41,190,7.4,67
@@ -105,7 +107,7 @@ def write_data():
     (d/'sources.txt').write_text('\n'.join(f'{name}\n{url}\n{note}\n' for i in range(1,15) for name,url,note in SOURCES[i]),encoding='utf-8')
 
 SOURCES={
-1:[('北星学園大学・証明書発行業務の休止',NOTICE,'2026年12月21日更新の通知の要約。年末年始の休止期間に関する案内であり、現在の手続きには使わない。')],
+1:[('北星学園大学・証明書発行業務の休止',NOTICE,'2026年12月21日更新の通知の要約。年末年始の休止期間に関する案内であり、現在の手続きには使わない。'),('国立国会図書館：2026年年末年始の利用案内',NDL,'完成見本の題材。第2回の練習メール、第3回の資料整理でも同じ通知を使う。')],
 2:[('北星学園大学・証明書発行業務の休止',NOTICE,'当時の日時を参照して練習用メールを作成する。実際には送信しない。'),('北星学園大学・暫定申請方法',NOTICE_METHOD,'2026年12月14日の案内。卒業生等の申請方法と連絡先。')],
 3:[('教材のGitHubファイル一覧（実資料版）',REPO,'2026/12/28の実資料版コミットを固定。ファイル例は実在する公開パスから抜粋。'),('Microsoft：OneDriveの同期',SYNC,'製品の公式説明。'),('Microsoft：共有',SHARE,'共有・アクセス権の公式説明。')],
 4:[('国際連合：世界人権宣言',UN,'1948年の第1条第1文。英語原文。'),('外務省：世界人権宣言（仮訳文）',MOFA,'日本語の仮訳。唯一の正解訳ではない。')],
@@ -115,7 +117,7 @@ SOURCES={
 8:[('気象庁：札幌の日別観測値（2025年1月）',JMA,'31日分の4変数を掲載値のまま転記。降水量の -- と 0.0 は原資料の表示を維持。'),('気象庁：コンテンツ利用について',JMA_USE,'出典表示・加工の明示。')],
 9:[('O*NET OnLine：Data Entry Keyersの技能記載率',ONET,'米国全土、Lightcast求人データ、2025/7/1〜2026/6/30。4技能の抜粋。ページの更新で集計期間が変わる。')],
 10:[('R datasets：airquality',AIR,'ニューヨーク、1973年5〜9月の観測。欠損NA、オゾンppb、風速mph、気温°F。'),('UC Berkeley授業資料：最初の10行',AIR_ROWS,'5/1〜5/10を転記。原記録の一部であり、全期間ではない。')],
-11:[('OECD：2025年平均年間賃金',OECD,'PPP換算・2025年価格。'),('OECD：米国値',USA,'日本と同定義の米国値。'),('気象庁：札幌日別観測値',JMA,'2025年1月の実測値。0.0mmと -- の意味は原資料に記載。')],
+11:[('OECD：2025年平均年間賃金',OECD,'PPP換算・2025年価格。'),('OECD：米国値',USA,'日本と同定義の米国値。'),('気象庁：札幌日別観測値',JMA,'2025年1月の実測値。0.0mmと -- の意味は原資料に記載。'),('R datasets：mtcars',MTCARS,'完成見本の燃費グラフの題材。1973〜74年型の車32台の記録。')],
 12:[('R datasets：UCBAdmissions',UCB,'1973年、UC Berkeley大学院の6部門・4526応募記録の集計。'),('R vignette：24セルの元集計',UCB_ROWS,'性別・部門・合否別の人数を転記。性別の区分は1973年の元データの男女2分類に従う。')],
 13:[('青空文庫：夏目漱石『吾輩は猫である』',CAT,'著作権保護期間満了の作品。冒頭8文をルビ除去して転記し、文番号を付与。')],
 14:[('気象庁：札幌日別観測値',JMA,'2025年1月の固定記録。将来の予報・個々の道路状況ではない。'),('OECD：賃金統計',OECD,'代替テーマ用の公開資料。'),('青空文庫：吾輩は猫である',CAT,'代替テーマ用の原文。')]

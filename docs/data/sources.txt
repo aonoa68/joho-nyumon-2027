@@ -2,6 +2,10 @@
 https://www.hokusei.ac.jp/news/274937/
 2026年12月21日更新の通知の要約。年末年始の休止期間に関する案内であり、現在の手続きには使わない。
 
+国立国会図書館：2026年年末年始の利用案内
+https://www.ndl.go.jp/library/news/261208_01
+完成見本の題材。第2回の練習メール、第3回の資料整理でも同じ通知を使う。
+
 北星学園大学・証明書発行業務の休止
 https://www.hokusei.ac.jp/news/274937/
 当時の日時を参照して練習用メールを作成する。実際には送信しない。
@@ -75,7 +79,7 @@ https://science.nasa.gov/resource/the-blue-marble/
 1972/12/7。
 
 気象庁：札幌の日別観測値（2025年1月）
-https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=31&e=0&k=0&m=1&n=47412&r=1&s=6&y=2025
+https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=14&block_no=47412&year=2025&month=1&day=&view=
 31日分の4変数を掲載値のまま転記。降水量の -- と 0.0 は原資料の表示を維持。
 
 気象庁：コンテンツ利用について
@@ -123,8 +127,12 @@ https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bds%5D=Disseminat
 日本と同定義の米国値。
 
 気象庁：札幌日別観測値
-https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=31&e=0&k=0&m=1&n=47412&r=1&s=6&y=2025
+https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=14&block_no=47412&year=2025&month=1&day=&view=
 2025年1月の実測値。0.0mmと -- の意味は原資料に記載。
+
+R datasets：mtcars
+https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html
+完成見本の燃費グラフの題材。1973〜74年型の車32台の記録。
 
 R datasets：UCBAdmissions
 https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html
@@ -139,7 +147,7 @@ https://www.aozora.gr.jp/cards/000148/files/789_14547.html
 著作権保護期間満了の作品。冒頭8文をルビ除去して転記し、文番号を付与。
 
 気象庁：札幌日別観測値
-https://www.data.jma.go.jp/cpd/monitor/dailyview/graph_mkhtml_d.php?d=31&e=0&k=0&m=1&n=47412&r=1&s=6&y=2025
+https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=14&block_no=47412&year=2025&month=1&day=&view=
 2025年1月の固定記録。将来の予報・個々の道路状況ではない。
 
 OECD：賃金統計
