@@ -9,7 +9,15 @@
 
 `lessons.py`・`figures.py`・`build.py` を編集し、リポジトリのルートで Python 3 を使用して `python3 build.py` を実行します。静的HTMLを `docs/` に生成します。CSS・JavaScript・演習データも `docs/` 内にあります。
 
-GitHub Pages は main ブランチの /docs を公開元として使用します。
+GitHub Pages は main ブランチの /docs を公開元として使用します。`git push origin main` がそのまま公開になります。
+
+## 公開の手順（門番）
+
+    bash publish.sh            # 点検だけ
+    bash publish.sh --push     # 点検に通ったら公開
+    bash install_hooks.sh      # 一度だけ。以後 git push のたびに点検が走る
+
+`check_before_publish.py` が、①build.py を走らせ直して docs/ と1バイトも違わないか、②`公開前の台帳.md` に照らして裏を取っていない記述が但し書きなしで公開されていないか、③一度直した表記が復活していないか、④完成見本の出典が `docs/data/sources.txt` に載っているか、を見ます。重大な指摘があれば公開を止めます。
 
 ## 実資料版（2026-12-28）
 全14回の資料・図表・課題を公開一次資料と実測統計に更新。配布データの転記、出典・定義、図表は `real_materials.py` に集約。元の概念と共通シラバス対応・配点は維持。データ一覧は `docs/data/sources.txt`。外部画像はNASA出典に直接リンク。各回の資料は作成時点の内容で固定したものであり、最新案内ではありません。

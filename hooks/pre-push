@@ -1,0 +1,18 @@
+#!/bin/sh
+# push のたびに公開前チェックを走らせ、重大な指摘があれば push を止める。
+#
+# これが「門番の無い経路で公開してしまう」を本当に塞ぐ唯一の仕掛け。
+# 有効にするには一度だけ: bash install_hooks.sh
+# 承知のうえで出すときだけ: git push --no-verify
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+echo "▶ pre-push: 公開前チェック"
+if ! python3 check_before_publish.py; then
+  echo ""
+  echo "🛑 push を止めた。直すか、公開前の台帳.md の状態を書き換えること。"
+  echo "   どうしても今出すなら: git push --no-verify"
+  exit 1
+fi
+exit 0

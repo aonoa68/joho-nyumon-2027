@@ -139,7 +139,7 @@ https://www.wayo.ac.jp/application/files/9717/6949/5886/shokuin_bosyu_digital202
 2026/4/1採用予定。公開募集要項の応募資格・応募書類を要約。確認日：2026-12-29。募集終了後も教材として使用。
 
 R datasets：airquality
-https://www.stat.ethz.ch/R-manual/R-devel/RHOME/library/datasets/html/airquality.html
+https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html
 ニューヨーク、1973年5〜9月の観測。欠損NA、オゾンppb、風速mph、気温°F。
 
 UC Berkeley授業資料：最初の10行
