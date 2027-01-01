@@ -122,5 +122,6 @@ ROUTES={
 OFFICIAL={
 2:[("Outlookの添付（各版）","https://support.microsoft.com/ja-jp/outlook/mail/add-pictures-or-attach-files-to-emails-in-outlook"),("下書きの保存","https://support.microsoft.com/ja-jp/outlook/mail/save-an-outlook-message-as-a-eml-file-a-pdf-file-or-as-a-draft")],
 7:[("ドキュメント検査（Wordタブ）","https://support.microsoft.com/ja-jp/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks")],
-8:[("CSVの取り込み","https://support.microsoft.com/ja-jp/excel/get-started/import-or-export-text-txt-or-csv-files"),("Power Queryのデータ型","https://support.microsoft.com/ja-jp/excel/add-or-change-data-types-power-query")]
+8:[("CSVの取り込み","https://support.microsoft.com/ja-jp/excel/get-started/import-or-export-text-txt-or-csv-files"),("Power Queryのデータ型","https://support.microsoft.com/ja-jp/excel/add-or-change-data-types-power-query")],
+11:[("マクロ記録で作業を自動化する","https://support.microsoft.com/ja-jp/excel/automate-tasks-with-the-macro-recorder"),("クイックスタート：マクロを作成する","https://support.microsoft.com/ja-jp/excel/get-started-with-excel/quick-start-create-a-macro"),("Mac版：開発タブでマクロを作成・削除する","https://support.microsoft.com/ja-jp/excel/use-the-developer-tab-to-create-or-delete-a-macro-in-excel-for-mac")]
 }
