@@ -17,7 +17,13 @@ GitHub Pages は main ブランチの /docs を公開元として使用します
     bash publish.sh --push     # 点検に通ったら公開
     bash install_hooks.sh      # 一度だけ。以後 git push のたびに点検が走る
 
-`check_before_publish.py` が、①build.py を走らせ直して docs/ と1バイトも違わないか、②`公開前の台帳.md` に照らして裏を取っていない記述が但し書きなしで公開されていないか、③一度直した表記が復活していないか、④完成見本の出典が `docs/data/sources.txt` に載っているか、を見ます。重大な指摘があれば公開を止めます。
+`check_before_publish.py` が次を見ます。重大な指摘があれば公開を止めます。
+
+1. `build.py` を一時コピーで走らせ直し、`docs/` と1バイトも違わないか（手で直していないか）
+2. `公開前の台帳.md` に照らして、裏を取っていない記述が但し書きなしで公開されていないか
+3. 一度直した表記（ClimatView・英語版URLなど）が復活していないか
+4. `docs/examples/*.xlsx` が、いまの仕様から作り直したものと中身が同じか
+5. 完成見本の出典が `docs/data/sources.txt` に載っているか
 
 ## 実資料版（2026-12-28）
 全14回の資料・図表・課題を公開一次資料と実測統計に更新。配布データの転記、出典・定義、図表は `real_materials.py` に集約。元の概念と共通シラバス対応・配点は維持。データ一覧は `docs/data/sources.txt`。外部画像はNASA出典に直接リンク。各回の資料は作成時点の内容で固定したものであり、最新案内ではありません。
@@ -27,7 +33,9 @@ GitHub Pages は main ブランチの /docs を公開元として使用します
 
 ## 初学者操作画面・別データ完成見本版
 全14回に、操作の順序・確認方法、Microsoft公式サポートの実画面（出典付き外部参照）、別の実資料で作成した完成見本を追加。Word 6点・Excel 9点・補助データを `docs/examples/` に掲載。Officeの版・表示言語により画面が異なる。見本は課題の解答ではない。
-再生成用：`make_examples.py`（Python/docx）、`make_example_workbooks.mjs`（artifact-tool）、`fix_example_combo.py`（複合グラフ）、`practice_examples.py`、`example_inputs/`。HTMLは `python3 build.py` で更新。
+再生成用：`make_examples.py`（Python/docx）、`make_example_workbooks.py`（Python/openpyxl）、`practice_examples.py`、`example_inputs/`。HTMLは `python3 build.py` で更新。
+
+Excelの見本は `python3 make_example_workbooks.py --out DIR` で作り直し、`python3 check_example_workbooks.py DIR` で公開済みと中身が同じかを確かめます（セル・書式・列幅・グラフ・ピボットを突き合わせ、1,117セルが一致）。もとの `make_example_workbooks.mjs` は `@oai/artifact-tool`（npmに無い）に依存していて動かないため、記録として残してあります。複合グラフの後処理だった `fix_example_combo.py` も、openpyxl 版では不要です。
 
 ### 2027年度版：再検証後の修正
 第5回の比較表を4列5行に統一し、NASAの教材内画像・原出典を追加。第8回の転記フォームは日付・形式・重複・原表との一致を検査し、異なる3日を保存する。第1・2・3・7・8・11・12・14回はMicrosoft公式画面への参照と段階別の確認を追加（学内端末の撮影ではない）。公開版のUIをテストし、実際のWindows/Office、学内認証・Moodle提出、学生本人の操作時間と独力完遂は別途確認が必要。学生対象の試行は第1・3・8・11・12・14回を中心に、完遂率・時間・誤操作・参照回数・停止箇所を記録する。2026年度版は別リポジトリのまま変更しない。

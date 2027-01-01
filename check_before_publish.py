@@ -231,9 +231,43 @@ def check_sources() -> None:
     notes.append(f"完成見本の出典 {n} 件を sources.txt と照合")
 
 
+# ------------------------------------------------------- 完成見本が作り直せるか
+def check_example_workbooks() -> None:
+    """docs/examples/*.xlsx が、いまの仕様から作り直したものと中身が同じか。
+
+    見本を手で直したり、example_workbooks.json だけ変えて見本を作り直さなかった
+    場合に気づけるようにする。byte 比較ではなく、セル・書式・グラフ・ピボットの
+    中身で比べる（生成ライブラリが違うので byte は一致しない）。
+    """
+    gen, chk = BASE / "make_example_workbooks.py", BASE / "check_example_workbooks.py"
+    if not gen.exists() or not chk.exists():
+        warnings.append("完成見本の生成・検証スクリプトが無い。照合をとばした")
+        return
+    with tempfile.TemporaryDirectory(prefix="joho-examples-") as tmp:
+        r = subprocess.run([sys.executable, str(gen), "--out", tmp],
+                           cwd=BASE, capture_output=True, text=True)
+        if r.returncode != 0:
+            tail = (r.stderr or r.stdout).strip().split("\n")[-5:]
+            errors.append("完成見本を作り直せない:\n      " + "\n      ".join(tail))
+            return
+        r = subprocess.run([sys.executable, str(chk), tmp],
+                           cwd=BASE, capture_output=True, text=True)
+        out = (r.stdout or "").strip().split("\n")
+        if r.returncode != 0:
+            current = ""
+            for line in out:
+                s = line.strip()
+                if s.startswith("❌"):
+                    current = s.lstrip("❌ ")
+                elif current and line.startswith("     ") and s:
+                    errors.append(f"完成見本 {current}: {s}")
+        notes.append(next((l.strip() for l in out if "冊中" in l), "完成見本を照合"))
+
+
 # -------------------------------------------------------------------- 実行
 def main() -> int:
     check_rebuild()
+    check_example_workbooks()
     check_ledger()
     check_banned()
     check_sources()

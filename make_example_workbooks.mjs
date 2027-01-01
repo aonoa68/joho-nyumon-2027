@@ -1,3 +1,9 @@
+// 🔴 このスクリプトはもう動かない。
+// `@oai/artifact-tool` は npm に存在せず（404）、手元では入れられないため、
+// 完成見本を作り直せなかった。同じ仕様を openpyxl で書き直した
+// `make_example_workbooks.py` を使うこと。出力は公開済みの9冊と中身が一致する
+// （`check_example_workbooks.py` で確認できる）。
+// このファイルは、もとの作りを残すために置いてある。
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Workbook,SpreadsheetFile} from '@oai/artifact-tool';

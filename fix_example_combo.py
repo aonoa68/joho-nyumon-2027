@@ -1,3 +1,8 @@
+# 🔴 もう実行しないこと。
+# これは mjs 版の後処理で、docs/examples/week11-example.xlsx を直接書き換える。
+# openpyxl 版（make_example_workbooks.py）は複合グラフをそのまま作れるので不要。
+# 公開済みのブックは既にこの処理を通っているため、もう一度かけると壊れる。
+# もとの作りを残すために置いてある。
 """The spreadsheet exporter cannot serialize combo charts; preserve its range-backed series
 and use the standard OOXML two-axis line/column group structure."""
 from zipfile import ZipFile,ZIP_DEFLATED
