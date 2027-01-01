@@ -26,6 +26,10 @@ Microsoft：共有
 https://support.microsoft.com/ja-jp/onedrive/share-files-and-folders-in-microsoft-onedrive
 共有・アクセス権の公式説明。
 
+Rdatasets：Rの標準データセットのCSV配布元
+https://vincentarelbundock.github.io/Rdatasets/
+完成見本で使うTXT・CSVの取得元。第8・10・12・14回の見本でも同じ配布元を使う。
+
 国際連合：世界人権宣言
 https://www.un.org/about-us/universal-declaration-of-human-rights
 1948年の第1条第1文。英語原文。
@@ -49,6 +53,14 @@ https://svs.gsfc.nasa.gov/hyperwall/index/data/a030000/a030600/a030614/blue_marb
 NASA：画像利用ガイドライン
 https://www.nasa.gov/nasa-brand-center/images-and-media/
 教育目的での利用条件とNASAの出典表示を確認。
+
+NASA：Apollo 8の地球の出
+https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/
+完成見本の比較対象。1968年12月24日、Bill Anders撮影。第3・7回の見本でも同じ画像を使う。
+
+NASA：Suomi NPPによる地球（2012年）
+https://science.nasa.gov/resource/earth-by-suomi-npp/
+完成見本の比較対象。VIIRS観測の合成・球面投影で、写真1枚ではない。
 
 OECD：2025年平均年間賃金
 https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bds%5D=DisseminateFinalDMZ&df%5Bid%5D=DSD_EARNINGS%40AV_AN_WAGE&df%5Bvs%5D=1.0&dq=..USD_PPP..Q..&pd=2025%2C2025&to%5BTIME_PERIOD%5D=false&vw=tb
@@ -89,6 +101,22 @@ https://www.jma.go.jp/jma/kishou/info/coment.html
 O*NET OnLine：Data Entry Keyersの技能記載率
 https://www.onetonline.org/link/hot_tech/43-9021.00
 米国全土、Lightcast求人データ、2025/7/1〜2026/6/30。4技能の抜粋。ページの更新で集計期間が変わる。
+
+O*NET OnLine：Office Clerks, Generalの技能記載率
+https://www.onetonline.org/link/hot_tech/43-9061.00
+完成見本の比較対象。2023/7/1〜2024/6/30の保存された集計であり、第9回本体の43-9021.00とは職種も期間も違う。
+
+北見工業大学：職員採用
+https://www.kitami-it.ac.jp/universityoverview/saiyou/
+完成見本の国内求人3件のうち1件。2026年の募集要項から抜粋。
+
+九州大学病院：職員募集
+https://www.hosp.kyushu-u.ac.jp/recruit/detail/890/
+完成見本の国内求人3件のうち1件。
+
+東北大学金属材料研究所：公募
+https://www.imr.tohoku.ac.jp/ja/news/open_position/detail---id-856.html
+完成見本の国内求人3件のうち1件。
 
 東京海洋大学：船舶・海洋オペレーションセンター 事務補佐員
 https://www.kaiyodai.ac.jp/overview/recruit/clerk02/r90129.html
@@ -142,9 +170,17 @@ R vignette：24セルの元集計
 https://cran.rstudio.com/web/packages/vcdinteractive/vignettes/ucb-admissions.html
 性別・部門・合否別の人数を転記。性別の区分は1973年の元データの男女2分類に従う。
 
+R datasets：Titanic
+https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html
+完成見本の題材。船室区分・性別・年齢・生存の4元集計。
+
 青空文庫：夏目漱石『吾輩は猫である』
 https://www.aozora.gr.jp/cards/000148/files/789_14547.html
 著作権保護期間満了の作品。冒頭8文をルビ除去して転記し、文番号を付与。
+
+青空文庫：夏目漱石『坊っちゃん』
+https://www.aozora.gr.jp/cards/000148/files/752_14964.html
+完成見本の題材。著作権保護期間満了の作品。冒頭3文をルビ除去して抜粋。
 
 気象庁：札幌日別観測値
 https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=14&block_no=47412&year=2025&month=1&day=&view=
@@ -157,3 +193,7 @@ https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bds%5D=Disseminat
 青空文庫：吾輩は猫である
 https://www.aozora.gr.jp/cards/000148/files/789_14547.html
 代替テーマ用の原文。
+
+R datasets：faithful
+https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html
+完成見本の題材。Old Faithful間欠泉の噴出時間と待ち時間。
